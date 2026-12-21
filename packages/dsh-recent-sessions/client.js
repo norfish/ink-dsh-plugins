@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'ink-dsh-recent-sessions',
+  id: '@inkai/dsh-recent-sessions',
   factory(require) {
     const React = require('react');
     const h = React.createElement;

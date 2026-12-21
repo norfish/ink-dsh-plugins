@@ -1,4 +1,4 @@
-# Recent sessions (`ink-dsh-recent-sessions`)
+# Recent sessions (`@inkai/dsh-recent-sessions`)
 
 Adds a **Recent sessions** entry to the DeepSeek Harness left sidebar navigation so you can browse all sessions across every workspace ordered by latest activity, without replacing the grouped workspace tree.
 
@@ -16,7 +16,7 @@ Adds a **Recent sessions** entry to the DeepSeek Harness left sidebar navigation
 ### From npm
 
 ```bash
-dsh plugin --profile desktop add ink-dsh-recent-sessions
+dsh plugin --profile web add @inkai/dsh-recent-sessions
 ```
 
 ### From Git

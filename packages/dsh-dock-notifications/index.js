@@ -1,5 +1,5 @@
 /**
- * Host entry for ink-dsh-dock-notifications.
+ * Host entry for @inkai/dsh-dock-notifications.
  * All badge, desktop notification, sound, and UI state is driven in the Client
  * half from the Host-authoritative `uiSession.sessionStatus` stream.
  */

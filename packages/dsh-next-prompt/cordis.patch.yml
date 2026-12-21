@@ -1,6 +1,6 @@
 - insert:
     - id: next-prompt
-      name: 'ink-dsh-next-prompt'
+      name: '@inkai/dsh-next-prompt'
       config:
         enabled: true
         maxOutputTokens: 4096

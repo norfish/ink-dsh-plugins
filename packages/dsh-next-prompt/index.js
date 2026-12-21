@@ -1,5 +1,5 @@
 /**
- * Host half of ink-dsh-next-prompt:
+ * Host half of @inkai/dsh-next-prompt:
  * Watches completed session turns, generates a concise predicted next user
  * prompt using a lightweight auxiliary LLM call at minimal reasoning effort,
  * and serves live per-session predictions to the Web UI via SSE/HTTP, slash

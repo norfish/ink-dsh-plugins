@@ -37,15 +37,15 @@
     }
   },
   "plugins": {
-    "ink-dsh-dock-notifications": {
+    "@inkai/dsh-dock-notifications": {
       "category": "notifications",
       "labels": ["ui", "macos", "zero-llm"]
     },
-    "ink-dsh-recent-sessions": {
+    "@inkai/dsh-recent-sessions": {
       "category": "navigation",
       "labels": ["ui", "zero-llm"]
     },
-    "ink-dsh-next-prompt": {
+    "@inkai/dsh-next-prompt": {
       "category": "composer",
       "labels": ["ui", "ai-assist"]
     }

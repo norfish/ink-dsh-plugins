@@ -1,4 +1,4 @@
-# Dock badge & notifications (`ink-dsh-dock-notifications`)
+# Dock badge & notifications (`@inkai/dsh-dock-notifications`)
 
 macOS Dock unread badge, clickable OS desktop notifications, subtle sound chimes, window-title unread counter, and quick notification center for DeepSeek Harness.
 
@@ -18,7 +18,7 @@ macOS Dock unread badge, clickable OS desktop notifications, subtle sound chimes
 ### From npm
 
 ```bash
-dsh plugin --profile desktop add ink-dsh-dock-notifications
+dsh plugin --profile web add @inkai/dsh-dock-notifications
 ```
 
 ### From Git

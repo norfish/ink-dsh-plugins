@@ -11,7 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const rawSlug = (process.argv[2] || '').trim().toLowerCase().replace(/^dsh-/, '').replace(/^ink-dsh-/, '');
+const rawSlug = (process.argv[2] || '').trim().toLowerCase().replace(/^@inkai\//, '').replace(/^dsh-/, '').replace(/^ink-dsh-/, '');
 
 if (!/^[a-z][a-z0-9-]{1,40}$/.test(rawSlug)) {
   console.error('Usage: node scripts/new-plugin.mjs <slug> (lowercase letters, digits, hyphens)');
@@ -19,7 +19,7 @@ if (!/^[a-z][a-z0-9-]{1,40}$/.test(rawSlug)) {
 }
 
 const dirName = `dsh-${rawSlug}`;
-const pkgName = `ink-dsh-${rawSlug}`;
+const pkgName = `@inkai/dsh-${rawSlug}`;
 const pkgDir = path.join(ROOT, 'packages', dirName);
 
 if (fs.existsSync(pkgDir)) {

@@ -1,4 +1,4 @@
-# Next prompt predictor (`ink-dsh-next-prompt`)
+# Next prompt predictor (`@inkai/dsh-next-prompt`)
 
 Predicts your likely next follow-up prompt after each completed conversation turn and displays it inline in the empty composer editor.
 
@@ -16,7 +16,7 @@ Predicts your likely next follow-up prompt after each completed conversation tur
 ### From npm
 
 ```bash
-dsh plugin --profile desktop add ink-dsh-next-prompt
+dsh plugin --profile web add @inkai/dsh-next-prompt
 ```
 
 ### From Git

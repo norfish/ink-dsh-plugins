@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'ink-dsh-dock-notifications',
+  id: '@inkai/dsh-dock-notifications',
   factory(require) {
     const React = require('react');
     const h = React.createElement;

@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'ink-dsh-next-prompt',
+  id: '@inkai/dsh-next-prompt',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
@@ -591,7 +591,7 @@ window.__ModuleLoader__.load({
 
         ctx.effect(() => {
           const styleEl = document.createElement('style');
-          styleEl.setAttribute('data-plugin', 'ink-dsh-next-prompt');
+          styleEl.setAttribute('data-plugin', '@inkai/dsh-next-prompt');
           styleEl.textContent = STYLES;
           document.head.appendChild(styleEl);
           return () => {

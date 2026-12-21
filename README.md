@@ -4,19 +4,19 @@ Monorepo of productivity plugins and an official **format 1** plugin market inde
 
 ## Plugins
 
-### 1. Dock badge & notifications (`ink-dsh-dock-notifications`)
+### 1. Dock badge & notifications (`@inkai/dsh-dock-notifications`)
 
 macOS Dock unread badge, clickable desktop notifications, subtle chimes, window-title counter, and sidebar notification center. → [Docs](packages/dsh-dock-notifications/README.md)
 
 ![Dock badge & notifications preview](packages/dsh-dock-notifications/docs/preview.svg)
 
-### 2. Recent sessions (`ink-dsh-recent-sessions`)
+### 2. Recent sessions (`@inkai/dsh-recent-sessions`)
 
 Cross-workspace **Recent sessions** sidebar view with time buckets, status/workspace filters, history search, and quick archive/restore. → [Docs](packages/dsh-recent-sessions/README.md)
 
 ![Recent sessions preview](packages/dsh-recent-sessions/docs/preview.svg)
 
-### 3. Next prompt predictor (`ink-dsh-next-prompt`)
+### 3. Next prompt predictor (`@inkai/dsh-next-prompt`)
 
 Inline ghost-text next-prompt prediction in the composer after each turn (`Tab` to fill, `Esc` to dismiss, `/predict` command & tool). → [Docs](packages/dsh-next-prompt/README.md)
 
@@ -33,12 +33,12 @@ Inline ghost-text next-prompt prediction in the composer after each turn (`Tab` 
 
 ## Direct Installation
 
-### From npm (after publishing packages)
+### From npm
 
 ```bash
-dsh plugin --profile web add ink-dsh-dock-notifications
-dsh plugin --profile web add ink-dsh-recent-sessions
-dsh plugin --profile web add ink-dsh-next-prompt
+dsh plugin --profile web add @inkai/dsh-dock-notifications
+dsh plugin --profile web add @inkai/dsh-recent-sessions
+dsh plugin --profile web add @inkai/dsh-next-prompt
 ```
 
 ### From Git
@@ -85,7 +85,7 @@ Each package sets `publishConfig.registry` to `https://registry.npmjs.org/` so p
 
 ```bash
 npm login --registry=https://registry.npmjs.org/
-pnpm --filter ink-dsh-dock-notifications publish --access public
+pnpm --filter @inkai/dsh-dock-notifications publish --access public
 ```
 
 ## Listing Statement
