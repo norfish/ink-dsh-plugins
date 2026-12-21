@@ -59,7 +59,7 @@ dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git
 node scripts/new-plugin.mjs my-feature
 ```
 
-This scaffolds `packages/dsh-my-feature` (`ink-dsh-my-feature`) with manifest, `cordis.patch.yml`, Host/Client entry points, `locale/en.json` & `locale/zh.json`, `icon.svg`, `README.md`, and `LICENSE`.
+This scaffolds `packages/dsh-my-feature` (`@inkai/dsh-my-feature`) with manifest, `cordis.patch.yml`, Host/Client entry points, `locale/en.json` & `locale/zh.json`, `docs/DETAIL.md`, `docs/DETAIL.zh.md`, `docs/preview.svg`, `icon.svg`, `README.md`, and `LICENSE`.
 
 ### Validate all plugins & index
 
@@ -70,13 +70,13 @@ pnpm run check:pack
 
 ### Regenerate `index.json`
 
-- **Git-sourced index** (uses current `HEAD` commit SHA, works immediately after `git push` without npm):
+- **npm-sourced index** (default per `market.config.json`, preserves previous versions in `index.json`):
   ```bash
   pnpm run index:build
   ```
-- **npm-sourced index** (after publishing packages to `https://registry.npmjs.org/`):
+- **Git-sourced index** (pins current `HEAD` commit SHA, useful before publishing a new plugin to npm):
   ```bash
-  pnpm run index:build:npm
+  pnpm run index:build -- --source git
   ```
 
 ### Publish a plugin to public npm

@@ -22,8 +22,10 @@ dsh plugin --profile web add @inkai/dsh-next-prompt
 ### From Git
 
 ```bash
-dsh plugin --profile desktop add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-next-prompt"
+dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-next-prompt"
 ```
+
+> Replace `--profile web` with `--profile desktop` when installing into the Desktop app profile.
 
 ## Configuration
 

@@ -6,6 +6,10 @@
   "type": "module",
   "license": "MIT",
   "author": "norfish",
+  "homepage": "https://github.com/norfish/ink-dsh-plugins#readme",
+  "bugs": {
+    "url": "https://github.com/norfish/ink-dsh-plugins/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/norfish/ink-dsh-plugins.git"

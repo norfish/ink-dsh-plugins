@@ -22,8 +22,10 @@ dsh plugin --profile web add @inkai/dsh-recent-sessions
 ### From Git
 
 ```bash
-dsh plugin --profile desktop add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-recent-sessions"
+dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-recent-sessions"
 ```
+
+> Replace `--profile web` with `--profile desktop` when installing into the Desktop app profile.
 
 ## Listing Statement
 

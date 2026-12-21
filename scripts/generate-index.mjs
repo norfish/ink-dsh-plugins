@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 /**
- * Generate a DSH format-1 plugin market index (`index.json`) and copy icons into `icons/`
+ * Generate a DSH format-1 plugin market index (`index.json`) and sync `icons/`
  * from every publishable bundle under `packages/*`.
  *
+ * Preserves previously listed versions in `index.json` by default so DSH Discover's
+ * Versions tab retains release history as new versions ship.
+ *
  * Usage:
- *   node scripts/generate-index.mjs [--source git|npm] [--commit <40-hex-sha>]
+ *   node scripts/generate-index.mjs [--source git|npm] [--commit <40-hex-sha>] [--replace-versions]
  */
 
 import fs from 'node:fs';
@@ -20,7 +23,7 @@ const OUTPUT_PATH = path.join(ROOT, 'index.json');
 const MAX_INLINE_ICON_BYTES = 32 * 1024;
 
 function parseArgs(argv) {
-  const opts = { source: null, commit: null };
+  const opts = { source: null, commit: null, replaceVersions: false };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--source' && argv[i + 1]) {
@@ -29,6 +32,8 @@ function parseArgs(argv) {
     } else if (arg === '--commit' && argv[i + 1]) {
       opts.commit = argv[i + 1];
       i += 1;
+    } else if (arg === '--replace-versions') {
+      opts.replaceVersions = true;
     }
   }
   return opts;
@@ -87,7 +92,7 @@ function loadLocalizedMeta(pkgDir, pkg) {
   return { title, description };
 }
 
-function buildIcon(pkgDir, pkgName) {
+function buildIcon(pkgDir, pkgName, writtenIcons) {
   const iconPath = path.join(pkgDir, 'icon.svg');
   if (!fs.existsSync(iconPath)) return undefined;
   const bytes = fs.readFileSync(iconPath);
@@ -95,15 +100,43 @@ function buildIcon(pkgDir, pkgName) {
     throw new Error(`${pkgName}: icon.svg (${bytes.byteLength} bytes) exceeds 32 KiB inline limit`);
   }
   fs.mkdirSync(ICONS_DIR, { recursive: true });
-  const safeName = pkgName.replace(/^@/, '').replace(/\//g, '__');
-  fs.writeFileSync(path.join(ICONS_DIR, `${safeName}.svg`), bytes);
+  const safeName = `${pkgName.replace(/^@/, '').replace(/\//g, '__')}.svg`;
+  fs.writeFileSync(path.join(ICONS_DIR, safeName), bytes);
+  writtenIcons.add(safeName);
   return `data:image/svg+xml;base64,${bytes.toString('base64')}`;
+}
+
+function mergeVersions(previousVersions, currentVersionEntry, replaceVersions) {
+  if (replaceVersions || !Array.isArray(previousVersions) || previousVersions.length === 0) {
+    return [currentVersionEntry];
+  }
+  const byVersion = new Map();
+  for (const prev of previousVersions) {
+    if (prev && typeof prev.version === 'string') {
+      byVersion.set(prev.version, prev);
+    }
+  }
+  // Preserve original publishTimestamp when re-generating the same version with identical source type.
+  const existing = byVersion.get(currentVersionEntry.version);
+  const mergedCurrent =
+    existing &&
+    existing.source?.type === currentVersionEntry.source.type &&
+    Number.isFinite(existing.publishTimestamp)
+      ? { ...currentVersionEntry, publishTimestamp: existing.publishTimestamp }
+      : currentVersionEntry;
+  byVersion.set(currentVersionEntry.version, mergedCurrent);
+  return [...byVersion.values()].sort((a, b) => (b.publishTimestamp || 0) - (a.publishTimestamp || 0));
 }
 
 function main() {
   const cli = parseArgs(process.argv.slice(2));
   const config = readJson(CONFIG_PATH);
-  const sourceMode = cli.source || config.defaultSource || 'git';
+  const existingIndex = readJsonIfExists(OUTPUT_PATH);
+  const existingByName = new Map(
+    (Array.isArray(existingIndex?.plugins) ? existingIndex.plugins : []).map((p) => [p.name, p]),
+  );
+
+  const sourceMode = cli.source || config.defaultSource || 'npm';
   if (sourceMode !== 'git' && sourceMode !== 'npm') {
     throw new Error(`Unsupported --source "${sourceMode}"; expected "git" or "npm"`);
   }
@@ -136,10 +169,11 @@ function main() {
     return a.pkg.name.localeCompare(b.pkg.name);
   });
 
+  const writtenIcons = new Set();
   const plugins = [];
   for (const { pkgDir, pkgRelDir, pkg } of packages) {
     const { title, description } = loadLocalizedMeta(pkgDir, pkg);
-    const icon = buildIcon(pkgDir, pkg.name);
+    const icon = buildIcon(pkgDir, pkg.name, writtenIcons);
     const pluginMetaCfg = config.plugins?.[pkg.name] || {};
     const pkgSourceMode = cli.source || pluginMetaCfg.source || sourceMode;
     const gitInfo = getGitInfo(pkgRelDir, cli.commit);
@@ -168,6 +202,9 @@ function main() {
       ...(pkg.engines?.dsh ? { engines: { dsh: pkg.engines.dsh } } : {}),
     };
 
+    const prevPlugin = existingByName.get(pkg.name);
+    const versions = mergeVersions(prevPlugin?.versions, versionEntry, cli.replaceVersions);
+
     const metadata = {};
     if (pluginMetaCfg.category) metadata.category = pluginMetaCfg.category;
     if (Array.isArray(pluginMetaCfg.labels) && pluginMetaCfg.labels.length > 0) {
@@ -187,10 +224,19 @@ function main() {
         directory: pkgRelDir,
       },
       ...(Object.keys(metadata).length > 0 ? { metadata } : {}),
-      versions: [versionEntry],
+      versions,
     };
 
     plugins.push(entry);
+  }
+
+  // Prune stale icon files that no longer belong to any active package.
+  if (fs.existsSync(ICONS_DIR)) {
+    for (const file of fs.readdirSync(ICONS_DIR)) {
+      if (file.endsWith('.svg') && !writtenIcons.has(file)) {
+        fs.unlinkSync(path.join(ICONS_DIR, file));
+      }
+    }
   }
 
   const indexDoc = {

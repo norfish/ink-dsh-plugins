@@ -24,8 +24,10 @@ dsh plugin --profile web add @inkai/dsh-dock-notifications
 ### From Git
 
 ```bash
-dsh plugin --profile desktop add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-dock-notifications"
+dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-dock-notifications"
 ```
+
+> Replace `--profile web` with `--profile desktop` when installing into the Desktop app profile.
 
 ## Notes
 

@@ -3,13 +3,13 @@
  * Validate all DSH bundles under `packages/*` and the root `index.json`.
  *
  * Checks:
- *  - Publish-ready package.json fields & exports/files completeness
+ *  - Publish-ready package.json fields (including bugs.url, publishConfig, exports, files)
  *  - cordis.patch.yml package name alignment
  *  - JS syntax checks on index.js and client.js
  *  - client.js ModuleLoader id alignment
  *  - locale/en.json & locale/zh.json metadata & meta.detail targets
- *  - icon.svg presence & size limit (<= 32 KiB)
- *  - LICENSE and README.md presence
+ *  - icon.svg (36x36, <= 32 KiB) & optional docs/preview.svg (640x300) purity checks
+ *  - LICENSE and README.md presence (including dsh-plugin.org listing statement)
  *  - Internal/company leak guard (e.g. @local/, cjadk, bnpm.byted, bytedance.com)
  *  - Root index.json validation (uses DSH's own parseMarketIndex when DSH_INSTALL_DIR is set)
  *  - Optional `--pack` runs `npm pack --dry-run` in every package
@@ -25,11 +25,19 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PACKAGES_DIR = path.join(ROOT, 'packages');
 const INDEX_PATH = path.join(ROOT, 'index.json');
 const MAX_ICON_BYTES = 32 * 1024;
+const MAX_PREVIEW_BYTES = 1024 * 1024;
 const FORBIDDEN_PATTERNS = [
   { label: '@local/ scope', regex: /@local\// },
   { label: 'internal gateway (cjadk)', regex: /\bcjadk\b/i },
   { label: 'internal registry (bnpm.byted)', regex: /bnpm\.byted/i },
   { label: 'company email/domain (bytedance.com)', regex: /bytedance\.com/i },
+];
+const FORBIDDEN_SVG_MARKERS = [
+  { label: '<text>', regex: /<text[\s>]/i },
+  { label: '<style>', regex: /<style[\s>]/i },
+  { label: '<script>', regex: /<script[\s>]/i },
+  { label: '<foreignObject>', regex: /<foreignObject[\s>]/i },
+  { label: 'inline event handler', regex: /\son[a-z]+\s*=/i },
 ];
 
 const runPack = process.argv.includes('--pack');
@@ -57,6 +65,23 @@ function walkFiles(dir) {
   return result;
 }
 
+function checkSvgFile(filePath, label, expectedViewBox, maxBytes) {
+  const size = fs.statSync(filePath).size;
+  if (size > maxBytes) {
+    fail(`${label}: size (${size} bytes) exceeds ${maxBytes} byte limit`);
+  }
+  const raw = fs.readFileSync(filePath, 'utf8');
+  const stripped = raw.replace(/<!--[\s\S]*?-->/g, '');
+  if (!stripped.includes(`viewBox="${expectedViewBox}"`)) {
+    fail(`${label}: missing expected viewBox="${expectedViewBox}"`);
+  }
+  for (const rule of FORBIDDEN_SVG_MARKERS) {
+    if (rule.regex.test(stripped)) {
+      fail(`${label}: contains forbidden SVG construct (${rule.label})`);
+    }
+  }
+}
+
 function checkPackage(dirName) {
   const pkgDir = path.join(PACKAGES_DIR, dirName);
   const pkgJsonPath = path.join(pkgDir, 'package.json');
@@ -81,6 +106,12 @@ function checkPackage(dirName) {
   }
   if (!pkg.repository?.url || pkg.repository?.directory !== `packages/${dirName}`) {
     fail(`${dirName}: repository.url and repository.directory ("packages/${dirName}") must be set`);
+  }
+  if (!pkg.bugs?.url) {
+    fail(`${dirName}: missing bugs.url in package.json`);
+  }
+  if (pkg.publishConfig?.registry !== 'https://registry.npmjs.org/' || pkg.publishConfig?.access !== 'public') {
+    fail(`${dirName}: publishConfig must lock registry="https://registry.npmjs.org/" and access="public"`);
   }
   if (!pkg.engines?.dsh || typeof pkg.engines.dsh !== 'string') {
     fail(`${dirName}: missing engines.dsh in package.json`);
@@ -152,19 +183,29 @@ function checkPackage(dirName) {
     }
   }
 
-  // Verify icon, LICENSE, README.
+  // Verify icon.svg & optional docs/preview.svg purity.
   const iconPath = path.join(pkgDir, 'icon.svg');
   if (!fs.existsSync(iconPath)) {
     fail(`${dirName}: missing icon.svg`);
   } else {
-    const size = fs.statSync(iconPath).size;
-    if (size > MAX_ICON_BYTES) {
-      fail(`${dirName}: icon.svg (${size} bytes) exceeds ${MAX_ICON_BYTES} byte limit`);
-    }
+    checkSvgFile(iconPath, `${dirName}/icon.svg`, '0 0 36 36', MAX_ICON_BYTES);
   }
+  const previewPath = path.join(pkgDir, 'docs', 'preview.svg');
+  if (fs.existsSync(previewPath)) {
+    checkSvgFile(previewPath, `${dirName}/docs/preview.svg`, '0 0 640 300', MAX_PREVIEW_BYTES);
+  }
+
+  // Verify LICENSE & README.md (including dsh-plugin.org listing statement).
   for (const reqFile of ['README.md', 'LICENSE']) {
     if (!fs.existsSync(path.join(pkgDir, reqFile))) {
       fail(`${dirName}: missing ${reqFile}`);
+    }
+  }
+  const readmePath = path.join(pkgDir, 'README.md');
+  if (fs.existsSync(readmePath)) {
+    const readmeText = fs.readFileSync(readmePath, 'utf8');
+    if (!readmeText.includes('https://dsh-plugin.org/')) {
+      fail(`${dirName}: README.md is missing the https://dsh-plugin.org/ listing statement`);
     }
   }
 
