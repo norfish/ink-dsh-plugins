@@ -1,0 +1,60 @@
+{
+  "name": "ink-dsh-dock-notifications",
+  "version": "1.0.0",
+  "description": "macOS Dock unread badge, desktop notifications, sound alerts, title unread counter, and quick notification center for DeepSeek Harness.",
+  "type": "module",
+  "license": "MIT",
+  "author": "norfish",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "notifications",
+    "dock-badge",
+    "macos"
+  ],
+  "homepage": "https://github.com/norfish/ink-dsh-plugins/tree/main/packages/dsh-dock-notifications#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/norfish/ink-dsh-plugins.git",
+    "directory": "packages/dsh-dock-notifications"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-settings-general",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-session-status"
+      ]
+    }
+  }
+}

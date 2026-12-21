@@ -1,0 +1,59 @@
+{
+  "name": "ink-dsh-recent-sessions",
+  "version": "1.0.0",
+  "description": "Adds a Recent sessions entry to the left sidebar navigation to browse sessions across every workspace by latest activity.",
+  "type": "module",
+  "license": "MIT",
+  "author": "norfish",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "recent-sessions",
+    "sidebar",
+    "workspace"
+  ],
+  "homepage": "https://github.com/norfish/ink-dsh-plugins/tree/main/packages/dsh-recent-sessions#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/norfish/ink-dsh-plugins.git",
+    "directory": "packages/dsh-recent-sessions"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-session-status"
+      ]
+    }
+  }
+}

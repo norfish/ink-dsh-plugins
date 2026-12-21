@@ -1,0 +1,4 @@
+- insert:
+    - id: dock-notifications
+      name: 'ink-dsh-dock-notifications'
+      config: {}

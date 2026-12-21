@@ -1,0 +1,8 @@
+- insert:
+    - id: next-prompt
+      name: 'ink-dsh-next-prompt'
+      config:
+        enabled: true
+        maxOutputTokens: 4096
+        timeoutMs: 45000
+        maxInputChars: 8000

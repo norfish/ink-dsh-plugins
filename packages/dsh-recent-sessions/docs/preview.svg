@@ -1,0 +1,72 @@
+<svg width="640" height="300" viewBox="0 0 640 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="32" y="24" width="576" height="252" rx="16" fill="#1E2430" fill-opacity="0.06" stroke="#658EFF" stroke-opacity="0.28" stroke-width="1.5" />
+  <!-- Left sidebar skeleton -->
+  <rect x="44" y="36" width="144" height="228" rx="11" fill="#658EFF" fill-opacity="0.07" stroke="#658EFF" stroke-opacity="0.16" />
+  <rect x="56" y="48" width="120" height="24" rx="7" fill="#658EFF" fill-opacity="0.14" />
+  <!-- Highlighted Recent Sessions nav item -->
+  <rect x="56" y="84" width="120" height="26" rx="7" fill="url(#rs-preview-accent)" />
+  <circle cx="70" cy="97" r="5" stroke="#FFFFFF" stroke-width="1.6" />
+  <path d="M70 94.6V97.2L72 98.4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+  <rect x="82" y="94" width="58" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.92" />
+  <circle cx="162" cy="97" r="3" fill="#41E1AC" />
+  <!-- Secondary nav items -->
+  <rect x="64" y="122" width="10" height="10" rx="3" fill="#658EFF" fill-opacity="0.35" />
+  <rect x="82" y="124" width="44" height="6" rx="3" fill="#658EFF" fill-opacity="0.24" />
+  <rect x="64" y="144" width="10" height="10" rx="3" fill="#658EFF" fill-opacity="0.35" />
+  <rect x="82" y="146" width="52" height="6" rx="3" fill="#658EFF" fill-opacity="0.24" />
+  <!-- Existing workspace tree preserved below -->
+  <line x1="56" y1="168" x2="176" y2="168" stroke="#658EFF" stroke-opacity="0.18" />
+  <rect x="58" y="180" width="50" height="5" rx="2.5" fill="#658EFF" fill-opacity="0.25" />
+  <rect x="64" y="196" width="88" height="6" rx="3" fill="#658EFF" fill-opacity="0.22" />
+  <rect x="74" y="210" width="70" height="5" rx="2.5" fill="#658EFF" fill-opacity="0.15" />
+  <rect x="64" y="226" width="80" height="6" rx="3" fill="#658EFF" fill-opacity="0.22" />
+  <rect x="74" y="240" width="62" height="5" rx="2.5" fill="#658EFF" fill-opacity="0.15" />
+
+  <!-- Right main panel: Recent Sessions -->
+  <rect x="206" y="48" width="112" height="12" rx="6" fill="#658EFF" fill-opacity="0.55" />
+  <rect x="526" y="44" width="66" height="20" rx="7" fill="url(#rs-preview-accent)" />
+  <!-- Filter chips -->
+  <rect x="206" y="74" width="44" height="16" rx="5" fill="#658EFF" fill-opacity="0.22" />
+  <rect x="258" y="74" width="56" height="16" rx="5" fill="#658EFF" fill-opacity="0.1" />
+  <rect x="322" y="74" width="48" height="16" rx="5" fill="#658EFF" fill-opacity="0.1" />
+  <rect x="492" y="74" width="100" height="16" rx="5" fill="#658EFF" fill-opacity="0.1" />
+  <!-- Search input -->
+  <rect x="206" y="100" width="386" height="24" rx="7" fill="#658EFF" fill-opacity="0.06" stroke="#658EFF" stroke-opacity="0.26" />
+  <circle cx="220" cy="112" r="4" stroke="#658EFF" stroke-opacity="0.65" stroke-width="1.5" />
+  <path d="M223 115L225.5 117.5" stroke="#658EFF" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round" />
+  <rect x="234" y="109" width="96" height="6" rx="3" fill="#658EFF" fill-opacity="0.24" />
+
+  <!-- Time bucket 1 -->
+  <rect x="206" y="136" width="42" height="5" rx="2.5" fill="#658EFF" fill-opacity="0.4" />
+  <!-- Row 1 (running) -->
+  <rect x="206" y="148" width="386" height="32" rx="9" fill="#658EFF" fill-opacity="0.1" />
+  <circle cx="222" cy="164" r="4" fill="#41E1AC" />
+  <rect x="236" y="156" width="146" height="7" rx="3.5" fill="#658EFF" fill-opacity="0.68" />
+  <rect x="236" y="168" width="54" height="6" rx="3" fill="#41E1AC" fill-opacity="0.34" />
+  <rect x="298" y="168" width="76" height="5" rx="2.5" fill="#658EFF" fill-opacity="0.22" />
+  <rect x="542" y="161" width="38" height="6" rx="3" fill="#658EFF" fill-opacity="0.32" />
+
+  <!-- Row 2 (normal) -->
+  <rect x="206" y="186" width="386" height="32" rx="9" fill="#658EFF" fill-opacity="0.04" />
+  <circle cx="222" cy="202" r="4" fill="#F59E0B" />
+  <rect x="236" y="194" width="184" height="7" rx="3.5" fill="#658EFF" fill-opacity="0.55" />
+  <rect x="236" y="206" width="64" height="6" rx="3" fill="#658EFF" fill-opacity="0.25" />
+  <rect x="308" y="206" width="88" height="5" rx="2.5" fill="#658EFF" fill-opacity="0.18" />
+  <rect x="536" y="199" width="44" height="6" rx="3" fill="#658EFF" fill-opacity="0.28" />
+
+  <!-- Time bucket 2 -->
+  <rect x="206" y="228" width="52" height="5" rx="2.5" fill="#658EFF" fill-opacity="0.4" />
+  <!-- Row 3 -->
+  <rect x="206" y="240" width="386" height="24" rx="8" fill="#658EFF" fill-opacity="0.04" />
+  <circle cx="222" cy="252" r="3.5" fill="#658EFF" fill-opacity="0.4" />
+  <rect x="236" y="249" width="132" height="6" rx="3" fill="#658EFF" fill-opacity="0.42" />
+  <rect x="380" y="249" width="52" height="6" rx="3" fill="#658EFF" fill-opacity="0.2" />
+  <rect x="542" y="249" width="38" height="6" rx="3" fill="#658EFF" fill-opacity="0.26" />
+
+  <defs>
+    <linearGradient id="rs-preview-accent" x1="56" y1="84" x2="176" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6FB2EE" />
+      <stop offset="1" stop-color="#3E58D6" />
+    </linearGradient>
+  </defs>
+</svg>

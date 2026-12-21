@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Recent sessions",
+    "description": "Adds a Recent sessions entry to the left sidebar navigation to browse all sessions across every workspace ordered by latest activity, without replacing the grouped workspace tree. Supports time buckets (Today, Yesterday, Last 7 days, Earlier) or a flat chronological list, workspace and status filters, instant metadata and message-content search, and quick archive or restore actions. Runs locally in the browser with no extra model calls; disabling the plugin removes the sidebar entry and leaves sessions untouched.",
+    "detail": "docs/DETAIL.md"
+  }
+}

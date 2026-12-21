@@ -1,0 +1,53 @@
+{
+  "repoOwner": "norfish",
+  "repoName": "ink-dsh-plugins",
+  "defaultBranch": "main",
+  "defaultSource": "git",
+  "title": {
+    "en": "Ink DSH Plugins",
+    "zh": "Ink DSH 插件集"
+  },
+  "description": {
+    "en": "Curated DeepSeek Harness productivity plugins: Dock badge & notifications, recent sessions browser, and next-prompt predictor.",
+    "zh": "DeepSeek Harness 效率增强插件集：Dock 未读角标与通知中心、跨工作区最近会话、下一步输入预测。"
+  },
+  "categories": {
+    "notifications": {
+      "title": { "en": "Notifications", "zh": "通知与提醒" }
+    },
+    "navigation": {
+      "title": { "en": "Navigation", "zh": "会话与导航" }
+    },
+    "composer": {
+      "title": { "en": "Composer", "zh": "输入增强" }
+    }
+  },
+  "labels": {
+    "ui": {
+      "title": { "en": "UI", "zh": "界面增强" }
+    },
+    "macos": {
+      "title": { "en": "macOS", "zh": "macOS 友好" }
+    },
+    "zero-llm": {
+      "title": { "en": "Zero extra LLM calls", "zh": "零额外模型调用" }
+    },
+    "ai-assist": {
+      "title": { "en": "AI assist", "zh": "AI 辅助" }
+    }
+  },
+  "plugins": {
+    "ink-dsh-dock-notifications": {
+      "category": "notifications",
+      "labels": ["ui", "macos", "zero-llm"]
+    },
+    "ink-dsh-recent-sessions": {
+      "category": "navigation",
+      "labels": ["ui", "zero-llm"]
+    },
+    "ink-dsh-next-prompt": {
+      "category": "composer",
+      "labels": ["ui", "ai-assist"]
+    }
+  }
+}

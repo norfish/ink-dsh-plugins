@@ -1,0 +1,20 @@
+{
+  "name": "ink-dsh-plugins",
+  "version": "1.0.0",
+  "description": "Monorepo of DeepSeek Harness (DSH) plugins and format-1 plugin market index by norfish.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "norfish",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/norfish/ink-dsh-plugins.git"
+  },
+  "scripts": {
+    "check": "node scripts/check-plugins.mjs",
+    "check:pack": "node scripts/check-plugins.mjs --pack",
+    "index:build": "node scripts/generate-index.mjs",
+    "index:build:npm": "node scripts/generate-index.mjs --source npm",
+    "new:plugin": "node scripts/new-plugin.mjs"
+  }
+}

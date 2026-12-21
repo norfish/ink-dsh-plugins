@@ -1,0 +1,56 @@
+{
+  "name": "ink-dsh-next-prompt",
+  "version": "1.0.0",
+  "description": "Predicts your likely next prompt after each completed turn as inline ghost text in the composer; press Tab to accept.",
+  "type": "module",
+  "license": "MIT",
+  "author": "norfish",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "next-prompt",
+    "autocomplete",
+    "composer"
+  ],
+  "homepage": "https://github.com/norfish/ink-dsh-plugins/tree/main/packages/dsh-next-prompt#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/norfish/ink-dsh-plugins.git",
+    "directory": "packages/dsh-next-prompt"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
