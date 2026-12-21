@@ -1,6 +1,6 @@
 {
   "name": "@inkai/dsh-next-prompt",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Predicts your likely next prompt after each completed turn as inline ghost text in the composer; press Tab to accept.",
   "type": "module",
   "license": "MIT",
