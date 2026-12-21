@@ -58,7 +58,7 @@
   },
   "plugins": [
     {
-      "name": "ink-dsh-dock-notifications",
+      "name": "@inkai/dsh-dock-notifications",
       "title": {
         "en": "Dock badge & notifications",
         "zh": "Dock 角标与通知中心"
@@ -92,11 +92,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1797845711,
+          "publishTimestamp": 1797846381,
           "source": {
             "type": "git",
             "url": "https://github.com/norfish/ink-dsh-plugins",
-            "commit": "c7de85f364acbbeb2d6abfee5e400d01e3dec60e",
+            "commit": "aa81bd3b43d64d41f6196c69a570273f315e37c0",
             "path": "packages/dsh-dock-notifications"
           },
           "engines": {
@@ -106,7 +106,7 @@
       ]
     },
     {
-      "name": "ink-dsh-recent-sessions",
+      "name": "@inkai/dsh-recent-sessions",
       "title": {
         "en": "Recent sessions",
         "zh": "最近会话"
@@ -139,11 +139,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1797845711,
+          "publishTimestamp": 1797846381,
           "source": {
             "type": "git",
             "url": "https://github.com/norfish/ink-dsh-plugins",
-            "commit": "c7de85f364acbbeb2d6abfee5e400d01e3dec60e",
+            "commit": "aa81bd3b43d64d41f6196c69a570273f315e37c0",
             "path": "packages/dsh-recent-sessions"
           },
           "engines": {
@@ -153,7 +153,7 @@
       ]
     },
     {
-      "name": "ink-dsh-next-prompt",
+      "name": "@inkai/dsh-next-prompt",
       "title": {
         "en": "Next prompt predictor",
         "zh": "下一步输入预测"
@@ -186,11 +186,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1797845711,
+          "publishTimestamp": 1797846381,
           "source": {
             "type": "git",
             "url": "https://github.com/norfish/ink-dsh-plugins",
-            "commit": "c7de85f364acbbeb2d6abfee5e400d01e3dec60e",
+            "commit": "aa81bd3b43d64d41f6196c69a570273f315e37c0",
             "path": "packages/dsh-next-prompt"
           },
           "engines": {
