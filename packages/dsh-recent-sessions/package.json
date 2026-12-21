@@ -1,6 +1,6 @@
 {
   "name": "@inkai/dsh-recent-sessions",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "description": "Adds a Recent sessions entry to the left sidebar navigation to browse sessions across every workspace by latest activity.",
   "type": "module",
   "license": "MIT",
