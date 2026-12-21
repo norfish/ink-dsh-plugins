@@ -1,0 +1,83 @@
+name: Release plugin to npm
+
+on:
+  push:
+    tags:
+      - 'dsh-*@v*'
+  workflow_dispatch:
+    inputs:
+      package_dir:
+        description: 'Package directory under packages/ (e.g. dsh-dock-notifications)'
+        required: true
+        type: choice
+        options:
+          - dsh-dock-notifications
+          - dsh-recent-sessions
+          - dsh-next-prompt
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: release-${{ github.ref }}-${{ inputs.package_dir }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Resolve target package
+        id: target
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            PKG_DIR="packages/${{ inputs.package_dir }}"
+            TAG_VER=""
+          else
+            # Tag format: dsh-<slug>@v<semver>
+            TAG="${GITHUB_REF_NAME}"
+            DIR_NAME="${TAG%@v*}"
+            TAG_VER="${TAG#*@v}"
+            PKG_DIR="packages/${DIR_NAME}"
+          fi
+          if [ ! -f "${PKG_DIR}/package.json" ]; then
+            echo "Package directory not found: ${PKG_DIR}"
+            exit 1
+          fi
+          PKG_NAME="$(node -p "require('./${PKG_DIR}/package.json').name")"
+          PKG_VER="$(node -p "require('./${PKG_DIR}/package.json').version")"
+          if [ -n "${TAG_VER}" ] && [ "${TAG_VER}" != "${PKG_VER}" ]; then
+            echo "Tag version (${TAG_VER}) does not match ${PKG_DIR}/package.json version (${PKG_VER})"
+            exit 1
+          fi
+          echo "dir=${PKG_DIR}" >> "$GITHUB_OUTPUT"
+          echo "name=${PKG_NAME}" >> "$GITHUB_OUTPUT"
+          echo "version=${PKG_VER}" >> "$GITHUB_OUTPUT"
+
+      - name: Validate all plugins
+        run: node scripts/check-plugins.mjs --pack
+
+      # Trusted Publishing (OIDC) requires npm CLI >= 11.5.1 and NO _authToken / NODE_AUTH_TOKEN.
+      - name: Upgrade npm for Trusted Publishing
+        run: npm install -g npm@latest
+
+      - name: Publish to npm via Trusted Publishing (OIDC)
+        working-directory: ${{ steps.target.outputs.dir }}
+        run: npm publish --provenance --access public
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --title "${{ steps.target.outputs.name }}@${{ steps.target.outputs.version }}" --generate-notes
+          fi

@@ -81,12 +81,15 @@ pnpm run check:pack
 
 ### Publish a plugin to public npm
 
-Each package sets `publishConfig.registry` to `https://registry.npmjs.org/` so publishing never hits an internal registry by mistake:
+Each package sets `publishConfig.registry` to `https://registry.npmjs.org/` and `access: "public"`.
 
-```bash
-npm login --registry=https://registry.npmjs.org/
-pnpm --filter @inkai/dsh-dock-notifications publish --access public
-```
+- **Local isolated publish (`npm-pub`)**:
+  ```bash
+  (cd packages/dsh-dock-notifications && npm-pub publish --access public)
+  (cd packages/dsh-recent-sessions && npm-pub publish --access public)
+  (cd packages/dsh-next-prompt && npm-pub publish --access public)
+  ```
+- **Automated OIDC Trusted Publishing**: push a tag `dsh-<slug>@v<version>` (e.g. `dsh-dock-notifications@v1.0.1`) or run the **Release plugin to npm** workflow in GitHub Actions after binding `norfish / ink-dsh-plugins / release.yml` as a Trusted Publisher on npmjs.org.
 
 ## Listing Statement
 
