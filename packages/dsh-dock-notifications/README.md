@@ -33,6 +33,10 @@ dsh plugin --profile desktop add "git+https://github.com/norfish/ink-dsh-plugins
 - No modifications to `DeepSeek Harness.app` or `app.asar` are required.
 - Dock badge and desktop notifications update while a DeepSeek Harness window remains open (including minimized or in the background). macOS banner presentation follows **System Settings → Notifications → DeepSeek Harness**.
 
+## Listing Statement
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+
 ## License
 
 MIT

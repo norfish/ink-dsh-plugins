@@ -35,6 +35,10 @@ Optional keys in `cordis.patch.yml`:
 - `timeoutMs` (`number`, default `45000`): timeout per prediction request.
 - `maxInputChars` (`number`, default `8000`): conversation digest budget sent to the predictor.
 
+## Listing Statement
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+
 ## License
 
 MIT

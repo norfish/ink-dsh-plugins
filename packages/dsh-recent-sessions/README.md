@@ -25,6 +25,10 @@ dsh plugin --profile desktop add ink-dsh-recent-sessions
 dsh plugin --profile desktop add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-recent-sessions"
 ```
 
+## Listing Statement
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+
 ## License
 
 MIT

@@ -36,18 +36,20 @@ Inline ghost-text next-prompt prediction in the composer after each turn (`Tab` 
 ### From npm (after publishing packages)
 
 ```bash
-dsh plugin --profile desktop add ink-dsh-dock-notifications
-dsh plugin --profile desktop add ink-dsh-recent-sessions
-dsh plugin --profile desktop add ink-dsh-next-prompt
+dsh plugin --profile web add ink-dsh-dock-notifications
+dsh plugin --profile web add ink-dsh-recent-sessions
+dsh plugin --profile web add ink-dsh-next-prompt
 ```
 
 ### From Git
 
 ```bash
-dsh plugin --profile desktop add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-dock-notifications"
-dsh plugin --profile desktop add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-recent-sessions"
-dsh plugin --profile desktop add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-next-prompt"
+dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-dock-notifications"
+dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-recent-sessions"
+dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-next-prompt"
 ```
+
+> Replace `--profile web` with `--profile desktop` when installing into the Desktop app profile.
 
 ## Development & Publishing Workflow
 
@@ -85,6 +87,10 @@ Each package sets `publishConfig.registry` to `https://registry.npmjs.org/` so p
 npm login --registry=https://registry.npmjs.org/
 pnpm --filter ink-dsh-dock-notifications publish --access public
 ```
+
+## Listing Statement
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
 
 ## License
 
