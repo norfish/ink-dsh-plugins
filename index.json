@@ -94,10 +94,7 @@
           "version": "1.0.0",
           "publishTimestamp": 1797846381,
           "source": {
-            "type": "git",
-            "url": "https://github.com/norfish/ink-dsh-plugins",
-            "commit": "aa81bd3b43d64d41f6196c69a570273f315e37c0",
-            "path": "packages/dsh-dock-notifications"
+            "type": "npm"
           },
           "engines": {
             "dsh": "^0.3.0-rc.4"
@@ -141,10 +138,7 @@
           "version": "1.0.0",
           "publishTimestamp": 1797846381,
           "source": {
-            "type": "git",
-            "url": "https://github.com/norfish/ink-dsh-plugins",
-            "commit": "aa81bd3b43d64d41f6196c69a570273f315e37c0",
-            "path": "packages/dsh-recent-sessions"
+            "type": "npm"
           },
           "engines": {
             "dsh": "^0.3.0-rc.3"
@@ -188,10 +182,7 @@
           "version": "1.0.0",
           "publishTimestamp": 1797846381,
           "source": {
-            "type": "git",
-            "url": "https://github.com/norfish/ink-dsh-plugins",
-            "commit": "aa81bd3b43d64d41f6196c69a570273f315e37c0",
-            "path": "packages/dsh-next-prompt"
+            "type": "npm"
           },
           "engines": {
             "dsh": "^0.3.0-rc.4"

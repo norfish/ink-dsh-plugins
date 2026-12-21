@@ -2,7 +2,7 @@
   "repoOwner": "norfish",
   "repoName": "ink-dsh-plugins",
   "defaultBranch": "main",
-  "defaultSource": "git",
+  "defaultSource": "npm",
   "title": {
     "en": "Ink DSH Plugins",
     "zh": "Ink DSH 插件集"
