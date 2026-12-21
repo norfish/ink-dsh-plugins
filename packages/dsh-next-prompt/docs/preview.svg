@@ -1,0 +1,87 @@
+<svg width="640" height="300" viewBox="0 0 640 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="np-prev-accent" x1="64" y1="136" x2="576" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1EA684" />
+      <stop offset="0.55" stop-color="#4F7CF0" />
+      <stop offset="1" stop-color="#3E58D6" />
+    </linearGradient>
+    <linearGradient id="np-prev-btn" x1="68" y1="232" x2="152" y2="256" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1EA684" />
+      <stop offset="1" stop-color="#3E58D6" />
+    </linearGradient>
+    <linearGradient id="np-prev-ghost" x1="94" y1="154" x2="386" y2="154" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4F7CF0" stop-opacity="0.48" />
+      <stop offset="1" stop-color="#4F7CF0" stop-opacity="0.16" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer frame -->
+  <rect x="32" y="24" width="576" height="252" rx="16" fill="#1E2430" fill-opacity="0.06" stroke="#4F7CF0" stroke-opacity="0.28" stroke-width="1.5" />
+  <!-- Traffic lights -->
+  <circle cx="52" cy="40" r="3.5" fill="#E85D5A" fill-opacity="0.85" />
+  <circle cx="64" cy="40" r="3.5" fill="#F59E0B" fill-opacity="0.85" />
+  <circle cx="76" cy="40" r="3.5" fill="#34D399" fill-opacity="0.85" />
+
+  <!-- Completed conversation turn above composer -->
+  <!-- User message bubble (right) -->
+  <rect x="386" y="42" width="186" height="22" rx="11" fill="#4F7CF0" fill-opacity="0.16" />
+  <rect x="404" y="50" width="136" height="6" rx="3" fill="#4F7CF0" fill-opacity="0.52" />
+
+  <!-- Assistant completed reply card (left) -->
+  <rect x="68" y="72" width="388" height="44" rx="11" fill="#4F7CF0" fill-opacity="0.07" stroke="#4F7CF0" stroke-opacity="0.18" />
+  <circle cx="86" cy="94" r="9" fill="#1EA684" fill-opacity="0.2" />
+  <path d="M82.2 94L84.8 96.6L90 91.4" stroke="#1EA684" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="104" y="84" width="234" height="7" rx="3.5" fill="#4F7CF0" fill-opacity="0.52" />
+  <rect x="104" y="98" width="168" height="6" rx="3" fill="#4F7CF0" fill-opacity="0.28" />
+  <!-- Sparkle indicating auto-prediction triggered on turn completion -->
+  <path d="M482 88L484.2 93.2L489.5 95.5L484.2 97.8L482 103L479.8 97.8L474.5 95.5L479.8 93.2L482 88Z" fill="#1EA684" />
+  <path d="M482 108V126" stroke="#1EA684" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round" />
+
+  <!-- HERO: Composer card with inline ghost suggestion + Tab keycap -->
+  <rect x="68" y="132" width="504" height="88" rx="15" fill="#4F7CF0" fill-opacity="0.07" stroke="url(#np-prev-accent)" stroke-width="1.8" />
+
+  <!-- Caret bar -->
+  <rect x="88" y="150" width="2.4" height="18" rx="1.2" fill="#3E58D6" />
+
+  <!-- Inline ghost-text suggestion lines -->
+  <rect x="98" y="153" width="256" height="11" rx="5.5" fill="url(#np-prev-ghost)" />
+  <rect x="98" y="170" width="174" height="8" rx="4" fill="#4F7CF0" fill-opacity="0.2" />
+
+  <!-- Tactile Tab keycap beside ghost text (pure vector, zero <text>) -->
+  <rect x="372" y="147" width="52" height="24" rx="7" fill="#3E58D6" fill-opacity="0.16" stroke="#4F7CF0" stroke-opacity="0.6" stroke-width="1.3" />
+  <path d="M385 159H404" stroke="#4F7CF0" stroke-width="2" stroke-linecap="round" />
+  <path d="M399 154.5L404 159L399 163.5" stroke="#4F7CF0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M409 154V164" stroke="#4F7CF0" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Composer toolbar row inside card -->
+  <rect x="88" y="192" width="58" height="16" rx="6" fill="#4F7CF0" fill-opacity="0.14" />
+  <rect x="154" y="192" width="76" height="16" rx="6" fill="#4F7CF0" fill-opacity="0.12" />
+  <!-- Send button (muted while ghost text is draft-only, not auto-sent) -->
+  <circle cx="546" cy="196" r="14" fill="url(#np-prev-btn)" />
+  <path d="M546 201.5V190.5M541.5 195L546 190.5L550.5 195" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- BOTTOM STRIP: Composer Dock Controls -->
+  <!-- Primary Fill suggestion pill -->
+  <rect x="68" y="232" width="96" height="24" rx="8" fill="url(#np-prev-btn)" />
+  <path d="M81 240.5L85 244L81 247.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="92" y="241" width="58" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.92" />
+
+  <!-- Regenerate pill -->
+  <rect x="172" y="232" width="80" height="24" rx="8" fill="#4F7CF0" fill-opacity="0.1" stroke="#4F7CF0" stroke-opacity="0.28" />
+  <path d="M188.5 241.5A4.2 4.2 0 1 0 189.2 246.2" stroke="#4F7CF0" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M188.8 239V242H185.8" stroke="#4F7CF0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="197" y="241" width="42" height="6" rx="3" fill="#4F7CF0" fill-opacity="0.52" />
+
+  <!-- Dismiss pill -->
+  <rect x="260" y="232" width="68" height="24" rx="8" fill="#4F7CF0" fill-opacity="0.08" stroke="#4F7CF0" stroke-opacity="0.22" />
+  <path d="M273 241L279 247M279 241L273 247" stroke="#4F7CF0" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round" />
+  <rect x="286" y="241" width="30" height="6" rx="3" fill="#4F7CF0" fill-opacity="0.4" />
+
+  <!-- Right side: Auto-predict toggle + model badge -->
+  <rect x="446" y="236" width="66" height="16" rx="8" fill="#1EA684" fill-opacity="0.14" stroke="#1EA684" stroke-opacity="0.35" />
+  <circle cx="456" cy="244" r="3" fill="#1EA684" />
+  <rect x="464" y="241.5" width="38" height="5" rx="2.5" fill="#1EA684" fill-opacity="0.72" />
+  <!-- Auto-predict switch ON -->
+  <rect x="526" y="235" width="34" height="18" rx="9" fill="#1EA684" />
+  <circle cx="551" cy="244" r="6.5" fill="#FFFFFF" />
+</svg>

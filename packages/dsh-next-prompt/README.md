@@ -2,6 +2,8 @@
 
 Predicts your likely next follow-up prompt after each completed conversation turn and displays it inline in the empty composer editor.
 
+![Inline next-prompt ghost text in the composer with Tab-to-fill and quick dock controls](docs/preview.svg)
+
 ## Usage
 
 - **Accept with keyboard**: When a predicted prompt appears in the empty composer input, press **Tab** to fill it into the draft (it is not auto-sent so you can review or edit before pressing **Enter**).

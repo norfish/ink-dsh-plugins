@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "下一步输入预测",
-    "description": "每轮对话完成后自动预测你下一步最可能发送的消息，以幽灵占位文本的形式直接显示在空输入框内；按 Tab 键即可将预测内容填充进输入框（不会自动发送，可继续编辑），按 Esc 键忽略。输入框下方提供轻量的“填充建议”、换一条、忽略、手动“预测下一步”以及自动预测开关，同时支持 /predict 指令（/predict、/predict on、/predict off、/predict clear、/predict status、/predict model <模型|auto>）和同名工具。默认跟随当前会话模型（也可通过 /predict model 或 cordis.patch.yml 指定轻量快速模型）以最低推理档位发起一次轻量辅助请求；关闭插件后不再产生额外请求并恢复默认输入框提示。"
+    "description": "每轮对话完成后自动预测你下一步最可能发送的消息，以幽灵占位文本的形式直接显示在空输入框内；按 Tab 键即可将预测内容填充进输入框（不会自动发送，可继续编辑），按 Esc 键忽略。输入框下方提供轻量的“填充建议”、换一条、忽略、手动“预测下一步”以及自动预测开关，同时支持 /predict 指令（/predict、/predict on、/predict off、/predict clear、/predict status、/predict model <模型|auto>）和同名工具。默认跟随当前会话模型（也可通过 /predict model 或 cordis.patch.yml 指定轻量快速模型）以最低推理档位发起一次轻量辅助请求；关闭插件后不再产生额外请求并恢复默认输入框提示。",
+    "detail": "docs/DETAIL.zh.md"
   }
 }

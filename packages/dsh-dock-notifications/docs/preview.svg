@@ -1,0 +1,106 @@
+<svg width="640" height="300" viewBox="0 0 640 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dn-prev-accent" x1="120" y1="168" x2="176" y2="224" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5D87F5" />
+      <stop offset="1" stop-color="#3E58D6" />
+    </linearGradient>
+    <linearGradient id="dn-prev-banner-bg" x1="56" y1="56" x2="316" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5D87F5" stop-opacity="0.16" />
+      <stop offset="1" stop-color="#3E58D6" stop-opacity="0.08" />
+    </linearGradient>
+    <mask id="dn-prev-bell-cut">
+      <rect width="640" height="300" fill="#FFFFFF" />
+      <circle cx="209" cy="183" r="14.5" fill="#000000" />
+    </mask>
+  </defs>
+
+  <!-- Outer frame -->
+  <rect x="32" y="24" width="576" height="252" rx="16" fill="#1E2430" fill-opacity="0.06" stroke="#5D87F5" stroke-opacity="0.28" stroke-width="1.5" />
+  <!-- Window traffic lights -->
+  <circle cx="52" cy="40" r="3.5" fill="#E85D5A" fill-opacity="0.85" />
+  <circle cx="64" cy="40" r="3.5" fill="#F59E0B" fill-opacity="0.85" />
+  <circle cx="76" cy="40" r="3.5" fill="#34D399" fill-opacity="0.85" />
+
+  <!-- LEFT HERO: macOS Notification Banner + Dock with Unread Badge -->
+  <!-- Notification banner card -->
+  <rect x="52" y="58" width="268" height="66" rx="13" fill="url(#dn-prev-banner-bg)" stroke="#5D87F5" stroke-opacity="0.34" stroke-width="1.2" />
+  <!-- Banner icon tile -->
+  <rect x="66" y="72" width="38" height="38" rx="10" fill="url(#dn-prev-accent)" />
+  <path d="M85 81.5C81.3 81.5 78.8 84.1 78.8 87.8V91.2C78.8 92.2 78.4 93.2 77.6 93.9L77 94.4C76.6 94.8 76.9 95.5 77.5 95.5H92.5C93.1 95.5 93.4 94.8 93 94.4L92.4 93.9C91.6 93.2 91.2 92.2 91.2 91.2V87.8C91.2 84.1 88.7 81.5 85 81.5Z" fill="#FFFFFF" />
+  <path d="M82.8 97.1C83.3 98.1 84.1 98.7 85 98.7C85.9 98.7 86.7 98.1 87.2 97.1H82.8Z" fill="#FFFFFF" fill-opacity="0.9" />
+  <!-- Banner text skeleton -->
+  <rect x="116" y="76" width="96" height="8" rx="4" fill="#5D87F5" fill-opacity="0.72" />
+  <rect x="116" y="90" width="146" height="6" rx="3" fill="#5D87F5" fill-opacity="0.34" />
+  <rect x="116" y="101" width="94" height="5" rx="2.5" fill="#5D87F5" fill-opacity="0.22" />
+  <!-- Sound chime wave arcs -->
+  <path d="M294 82C297.5 85.2 297.5 90.8 294 94" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M300 78.5C305.5 83.6 305.5 92.4 300 97.5" stroke="#34D399" stroke-opacity="0.58" stroke-width="1.8" stroke-linecap="round" />
+
+  <!-- Subtle connector line from banner to Dock badge -->
+  <path d="M186 124V152" stroke="#5D87F5" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round" />
+
+  <!-- macOS Dock shelf -->
+  <rect x="52" y="196" width="268" height="56" rx="16" fill="#5D87F5" fill-opacity="0.09" stroke="#5D87F5" stroke-opacity="0.26" stroke-width="1.2" />
+  <!-- Neighboring Dock tiles -->
+  <rect x="68" y="206" width="32" height="32" rx="8" fill="#5D87F5" fill-opacity="0.16" />
+  <rect x="110" y="206" width="32" height="32" rx="8" fill="#5D87F5" fill-opacity="0.16" />
+  <rect x="226" y="206" width="32" height="32" rx="8" fill="#5D87F5" fill-opacity="0.16" />
+  <rect x="268" y="206" width="32" height="32" rx="8" fill="#5D87F5" fill-opacity="0.16" />
+
+  <!-- Hero DeepSeek Harness Dock icon (raised slightly) -->
+  <g mask="url(#dn-prev-bell-cut)">
+    <rect x="156" y="182" width="56" height="56" rx="14" fill="url(#dn-prev-accent)" />
+    <path d="M184 196.5C178.4 196.5 174.6 200.4 174.6 206.1V211.4C174.6 212.9 174 214.4 172.8 215.4L171.8 216.3C171.2 216.9 171.6 218 172.5 218H195.5C196.4 218 196.8 216.9 196.2 216.3L195.2 215.4C194 214.4 193.4 212.9 193.4 211.4V206.1C193.4 200.4 189.6 196.5 184 196.5Z" fill="#FFFFFF" />
+    <path d="M180.6 220.6C181.4 222.2 182.6 223.1 184 223.1C185.4 223.1 186.6 222.2 187.4 220.6H180.6Z" fill="#FFFFFF" fill-opacity="0.92" />
+  </g>
+  <!-- macOS running dot beneath icon -->
+  <circle cx="184" cy="245" r="2.2" fill="#5D87F5" fill-opacity="0.72" />
+
+  <!-- Prominent red unread badge with vector numeral "3" (zero <text>) -->
+  <circle cx="209" cy="183" r="12" fill="#E85D5A" />
+  <path d="M205.7 179.4C206.3 178.1 207.5 177.4 209.1 177.4C210.9 177.4 212.1 178.4 212.1 179.9C212.1 181.2 211.3 182 210 182.3V182.4C211.6 182.7 212.5 183.7 212.5 185.2C212.5 187.1 211 188.4 208.9 188.4C207.1 188.4 205.8 187.6 205.3 186.1" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- RIGHT CLOSE-UP: In-App Notification Center Popover + Settings Strip -->
+  <rect x="342" y="46" width="246" height="162" rx="13" fill="#5D87F5" fill-opacity="0.06" stroke="#5D87F5" stroke-opacity="0.28" stroke-width="1.2" />
+  <!-- Popover header -->
+  <rect x="356" y="59" width="68" height="8" rx="4" fill="#5D87F5" fill-opacity="0.6" />
+  <rect x="430" y="59" width="28" height="8" rx="4" fill="#E85D5A" fill-opacity="0.85" />
+  <rect x="520" y="56" width="54" height="14" rx="5" fill="#5D87F5" fill-opacity="0.14" stroke="#5D87F5" stroke-opacity="0.24" />
+  <line x1="342" y1="78" x2="588" y2="78" stroke="#5D87F5" stroke-opacity="0.16" />
+
+  <!-- Row 1: Pending approval (amber) -->
+  <rect x="352" y="86" width="226" height="34" rx="8" fill="#F59E0B" fill-opacity="0.1" />
+  <circle cx="366" cy="103" r="4" fill="#F59E0B" />
+  <rect x="378" y="95" width="128" height="6.5" rx="3.25" fill="#5D87F5" fill-opacity="0.68" />
+  <rect x="378" y="106" width="52" height="5" rx="2.5" fill="#F59E0B" fill-opacity="0.78" />
+  <rect x="436" y="106" width="56" height="5" rx="2.5" fill="#5D87F5" fill-opacity="0.24" />
+
+  <!-- Row 2: Task failed (red) -->
+  <rect x="352" y="126" width="226" height="34" rx="8" fill="#E85D5A" fill-opacity="0.08" />
+  <circle cx="366" cy="143" r="4" fill="#E85D5A" />
+  <rect x="378" y="135" width="112" height="6.5" rx="3.25" fill="#5D87F5" fill-opacity="0.62" />
+  <rect x="378" y="146" width="46" height="5" rx="2.5" fill="#E85D5A" fill-opacity="0.78" />
+  <rect x="430" y="146" width="66" height="5" rx="2.5" fill="#5D87F5" fill-opacity="0.22" />
+  <path d="M558 143L561 146L566.5 140" stroke="#5D87F5" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Row 3: Unread reply (blue) -->
+  <rect x="352" y="166" width="226" height="34" rx="8" fill="#5D87F5" fill-opacity="0.08" />
+  <circle cx="366" cy="183" r="4" fill="#5D87F5" />
+  <rect x="378" y="175" width="138" height="6.5" rx="3.25" fill="#5D87F5" fill-opacity="0.62" />
+  <rect x="378" y="186" width="44" height="5" rx="2.5" fill="#5D87F5" fill-opacity="0.55" />
+  <rect x="428" y="186" width="62" height="5" rx="2.5" fill="#5D87F5" fill-opacity="0.22" />
+  <path d="M558 183L561 186L566.5 180" stroke="#5D87F5" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Bottom-right mini settings switches strip -->
+  <rect x="342" y="218" width="246" height="34" rx="10" fill="#5D87F5" fill-opacity="0.06" stroke="#5D87F5" stroke-opacity="0.2" />
+  <rect x="356" y="232" width="58" height="6" rx="3" fill="#5D87F5" fill-opacity="0.4" />
+  <!-- Switch 1 ON -->
+  <rect x="426" y="227" width="28" height="16" rx="8" fill="#3E58D6" />
+  <circle cx="446" cy="235" r="6" fill="#FFFFFF" />
+  <!-- Divider -->
+  <line x1="468" y1="226" x2="468" y2="244" stroke="#5D87F5" stroke-opacity="0.2" />
+  <rect x="480" y="232" width="54" height="6" rx="3" fill="#5D87F5" fill-opacity="0.4" />
+  <!-- Switch 2 ON -->
+  <rect x="546" y="227" width="28" height="16" rx="8" fill="#34D399" />
+  <circle cx="566" cy="235" r="6" fill="#FFFFFF" />
+</svg>

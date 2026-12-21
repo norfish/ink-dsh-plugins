@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Dock badge & notifications",
-    "description": "Displays the live unread session count on the macOS Dock (and app icon) via the Badging API, sends clickable OS desktop notifications and sound chimes when turns finish, fail, or need approval/answers, adds an unread count prefix to the window title, and adds a Notifications quick popover at the sidebar foot. Configure all preferences under Settings → General → Notifications. Notifications and Dock badge updates run while a DeepSeek Harness window remains open (including minimized or in the background); macOS banner visibility also follows System Settings → Notifications → DeepSeek Harness."
+    "description": "Displays the live unread session count on the macOS Dock (and app icon) via the Badging API, sends clickable OS desktop notifications and sound chimes when turns finish, fail, or need approval/answers, adds an unread count prefix to the window title, and adds a Notifications quick popover at the sidebar foot. Configure all preferences under Settings → General → Notifications. Notifications and Dock badge updates run while a DeepSeek Harness window remains open (including minimized or in the background); macOS banner visibility also follows System Settings → Notifications → DeepSeek Harness.",
+    "detail": "docs/DETAIL.md"
   }
 }

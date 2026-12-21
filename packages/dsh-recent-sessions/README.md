@@ -2,6 +2,8 @@
 
 Adds a **Recent sessions** entry to the DeepSeek Harness left sidebar navigation so you can browse all sessions across every workspace ordered by latest activity, without replacing the grouped workspace tree.
 
+![Global recent sessions view accessible from the left sidebar navigation](docs/preview.svg)
+
 ## Features
 
 - **Cross-workspace recency view**: View every session sorted by most recent activity, grouped by time buckets (**Today**, **Yesterday**, **Last 7 days**, **Earlier**) or as a flat chronological list.

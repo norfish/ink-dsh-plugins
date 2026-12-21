@@ -2,6 +2,8 @@
 
 macOS Dock unread badge, clickable OS desktop notifications, subtle sound chimes, window-title unread counter, and quick notification center for DeepSeek Harness.
 
+![Dock badge, desktop notification banner, and sidebar notification center preview](docs/preview.svg)
+
 ## Features
 
 - **Dock / App icon badge**: Updates the macOS Dock icon badge (and taskbar/launcher badge on supported platforms) in real time via `navigator.setAppBadge()` / `navigator.clearAppBadge()`, driven by DeepSeek Harness's authoritative `sessionStatus` unread and pending-interaction state. Supports numeric count (`1`, `2`, `3`…) or dot style.

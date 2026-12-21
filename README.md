@@ -4,11 +4,23 @@ Monorepo of productivity plugins and an official **format 1** plugin market inde
 
 ## Plugins
 
-| Package | Directory | Summary |
-|---|---|---|
-| `ink-dsh-dock-notifications` | [packages/dsh-dock-notifications](packages/dsh-dock-notifications/README.md) | macOS Dock unread badge, clickable desktop notifications, subtle chimes, window-title counter, and sidebar notification center. |
-| `ink-dsh-recent-sessions` | [packages/dsh-recent-sessions](packages/dsh-recent-sessions/README.md) | Cross-workspace **Recent sessions** sidebar view with time buckets, status/workspace filters, history search, and quick archive/restore. |
-| `ink-dsh-next-prompt` | [packages/dsh-next-prompt](packages/dsh-next-prompt/README.md) | Inline ghost-text next-prompt prediction in the composer after each turn (`Tab` to fill, `Esc` to dismiss, `/predict` command & tool). |
+### 1. Dock badge & notifications (`ink-dsh-dock-notifications`)
+
+macOS Dock unread badge, clickable desktop notifications, subtle chimes, window-title counter, and sidebar notification center. → [Docs](packages/dsh-dock-notifications/README.md)
+
+![Dock badge & notifications preview](packages/dsh-dock-notifications/docs/preview.svg)
+
+### 2. Recent sessions (`ink-dsh-recent-sessions`)
+
+Cross-workspace **Recent sessions** sidebar view with time buckets, status/workspace filters, history search, and quick archive/restore. → [Docs](packages/dsh-recent-sessions/README.md)
+
+![Recent sessions preview](packages/dsh-recent-sessions/docs/preview.svg)
+
+### 3. Next prompt predictor (`ink-dsh-next-prompt`)
+
+Inline ghost-text next-prompt prediction in the composer after each turn (`Tab` to fill, `Esc` to dismiss, `/predict` command & tool). → [Docs](packages/dsh-next-prompt/README.md)
+
+![Next prompt predictor preview](packages/dsh-next-prompt/docs/preview.svg)
 
 ## Install via DSH Discover (Recommended)
 
