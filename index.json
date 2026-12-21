@@ -1,0 +1,203 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Ink DSH Plugins",
+    "zh": "Ink DSH 插件集"
+  },
+  "description": {
+    "en": "Curated DeepSeek Harness productivity plugins: Dock badge & notifications, recent sessions browser, and next-prompt predictor.",
+    "zh": "DeepSeek Harness 效率增强插件集：Dock 未读角标与通知中心、跨工作区最近会话、下一步输入预测。"
+  },
+  "metadata": {
+    "categories": {
+      "notifications": {
+        "title": {
+          "en": "Notifications",
+          "zh": "通知与提醒"
+        }
+      },
+      "navigation": {
+        "title": {
+          "en": "Navigation",
+          "zh": "会话与导航"
+        }
+      },
+      "composer": {
+        "title": {
+          "en": "Composer",
+          "zh": "输入增强"
+        }
+      }
+    },
+    "labels": {
+      "ui": {
+        "title": {
+          "en": "UI",
+          "zh": "界面增强"
+        }
+      },
+      "macos": {
+        "title": {
+          "en": "macOS",
+          "zh": "macOS 友好"
+        }
+      },
+      "zero-llm": {
+        "title": {
+          "en": "Zero extra LLM calls",
+          "zh": "零额外模型调用"
+        }
+      },
+      "ai-assist": {
+        "title": {
+          "en": "AI assist",
+          "zh": "AI 辅助"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "ink-dsh-dock-notifications",
+      "title": {
+        "en": "Dock badge & notifications",
+        "zh": "Dock 角标与通知中心"
+      },
+      "description": {
+        "en": "Displays the live unread session count on the macOS Dock (and app icon) via the Badging API, sends clickable OS desktop notifications and sound chimes when turns finish, fail, or need approval/answers, adds an unread count prefix to the window title, and adds a Notifications quick popover at the sidebar foot. Configure all preferences under Settings → General → Notifications. Notifications and Dock badge updates run while a DeepSeek Harness window remains open (including minimized or in the background); macOS banner visibility also follows System Settings → Notifications → DeepSeek Harness.",
+        "zh": "在 macOS 程序坞（Dock）应用图标上实时显示未读会话数量角标（支持数字或圆点），并在任务完成、运行出错、等待审批或提问时发送可点击直达会话的系统桌面通知与提示音，同时支持窗口标题未读数与侧边栏底部快捷通知中心。可在「设置 → 通用设置 → 通知」中管理各项开关并测试通知。提示：角标与通知依赖窗口保持打开（支持后台或最小化运行）；系统横幅展示受 macOS「系统设置 → 通知 → DeepSeek Harness」权限控制。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZG9jay1ub3RpZi1iZWxsIiB4MT0iOSIgeTE9IjgiIHgyPSIyNiIgeTI9IjI4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM1RDg3RjUiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNFNThENiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bWFzayBpZD0iZG9jay1ub3RpZi1jdXRvdXQiPgogICAgICA8cmVjdCB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIGZpbGw9IiNGRkZGRkYiIC8+CiAgICAgIDxjaXJjbGUgY3g9IjI1IiBjeT0iMTEuMiIgcj0iNS42IiBmaWxsPSIjMDAwMDAwIiAvPgogICAgPC9tYXNrPgogIDwvZGVmcz4KICA8ZyBtYXNrPSJ1cmwoI2RvY2stbm90aWYtY3V0b3V0KSI+CiAgICA8cGF0aCBkPSJNMTggOEMxMy42IDggMTAuNiAxMS4xIDEwLjYgMTUuNlYxOS45QzEwLjYgMjEuMSAxMC4xIDIyLjMgOS4yIDIzLjFMOC40IDIzLjhDNy45IDI0LjMgOC4yIDI1LjIgOC45IDI1LjJIMjcuMUMyNy44IDI1LjIgMjguMSAyNC4zIDI3LjYgMjMuOEwyNi44IDIzLjFDMjUuOSAyMi4zIDI1LjQgMjEuMSAyNS40IDE5LjlWMTUuNkMyNS40IDExLjEgMjIuNCA4IDE4IDhaIiBmaWxsPSJ1cmwoI2RvY2stbm90aWYtYmVsbCkiIC8+CiAgICA8cGF0aCBkPSJNMTUuMyAyNy4yQzE1LjkgMjguNSAxNi45IDI5LjMgMTggMjkuM0MxOS4xIDI5LjMgMjAuMSAyOC41IDIwLjcgMjcuMkgxNS4zWiIgZmlsbD0iIzNFNThENiIgLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMjUiIGN5PSIxMS4yIiByPSI0IiBmaWxsPSIjRTg1RDVBIiAvPgo8L3N2Zz4K",
+      "author": "norfish",
+      "keywords": [
+        "dsh-plugin",
+        "deepseek-harness",
+        "notifications",
+        "dock-badge",
+        "macos"
+      ],
+      "homepage": "https://github.com/norfish/ink-dsh-plugins/tree/main/packages/dsh-dock-notifications#readme",
+      "repository": {
+        "url": "https://github.com/norfish/ink-dsh-plugins",
+        "directory": "packages/dsh-dock-notifications"
+      },
+      "metadata": {
+        "category": "notifications",
+        "labels": [
+          "ui",
+          "macos",
+          "zero-llm"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1797841050,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/norfish/ink-dsh-plugins",
+            "commit": "dbecdd2b2a1cd9982a90531a951a63e4cd401f1c",
+            "path": "packages/dsh-dock-notifications"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ink-dsh-recent-sessions",
+      "title": {
+        "en": "Recent sessions",
+        "zh": "最近会话"
+      },
+      "description": {
+        "en": "Adds a Recent sessions entry to the left sidebar navigation to browse all sessions across every workspace ordered by latest activity, without replacing the grouped workspace tree. Supports time buckets (Today, Yesterday, Last 7 days, Earlier) or a flat chronological list, workspace and status filters, instant metadata and message-content search, and quick archive or restore actions. Runs locally in the browser with no extra model calls; disabling the plugin removes the sidebar entry and leaves sessions untouched.",
+        "zh": "在左侧边栏顶部导航增加“最近会话”入口，跨工作区按最近活跃时间倒序集中浏览所有会话，同时保留下方原有工作区分组结构。支持按时间段分组（今天、昨天、最近 7 天、更早）或纯时间平铺、按状态与工作区筛选、标题与消息正文实时检索，以及快捷归档/恢复。纯本地浏览器视图，不产生额外模型请求；关闭插件后仅移除入口，不影响任何会话数据。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSIxMC4yNSIgc3Ryb2tlPSJ1cmwoI3JlY2VudC1zZXNzaW9ucy1yaW5nKSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iNTEgMTQiIHRyYW5zZm9ybT0icm90YXRlKC0xMTggMTggMTgpIiAvPgogIDxwYXRoIGQ9Ik04LjEgMTMuOEw4LjQgOS41TDEyLjUgMTAuNiIgc3Ryb2tlPSIjNDFFMUFDIiBzdHJva2Utd2lkdGg9IjIuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgogIDxwYXRoIGQ9Ik0xOCAxMi42VjE4LjJMMjIgMjAuNiIgc3Ryb2tlPSJ1cmwoI3JlY2VudC1zZXNzaW9ucy1oYW5kcykiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CiAgPGNpcmNsZSBjeD0iMTgiIGN5PSIxOC4yIiByPSIxLjUiIGZpbGw9IiMzRTU4RDYiIC8+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InJlY2VudC1zZXNzaW9ucy1yaW5nIiB4MT0iOCIgeTE9IjgiIHgyPSIyOCIgeTI9IjI4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM0MUUxQUMiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzY1OEVGRiIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjM0U1OEQ2IiAvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icmVjZW50LXNlc3Npb25zLWhhbmRzIiB4MT0iMTgiIHkxPSIxMiIgeDI9IjIyLjUiIHkyPSIyMSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjNkZCMkVFIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzRTU4RDYiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KPC9zdmc+Cg==",
+      "author": "norfish",
+      "keywords": [
+        "dsh-plugin",
+        "deepseek-harness",
+        "recent-sessions",
+        "sidebar",
+        "workspace"
+      ],
+      "homepage": "https://github.com/norfish/ink-dsh-plugins/tree/main/packages/dsh-recent-sessions#readme",
+      "repository": {
+        "url": "https://github.com/norfish/ink-dsh-plugins",
+        "directory": "packages/dsh-recent-sessions"
+      },
+      "metadata": {
+        "category": "navigation",
+        "labels": [
+          "ui",
+          "zero-llm"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1797841050,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/norfish/ink-dsh-plugins",
+            "commit": "dbecdd2b2a1cd9982a90531a951a63e4cd401f1c",
+            "path": "packages/dsh-recent-sessions"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ink-dsh-next-prompt",
+      "title": {
+        "en": "Next prompt predictor",
+        "zh": "下一步输入预测"
+      },
+      "description": {
+        "en": "Predicts your likely next follow-up prompt after each completed turn and displays it as inline ghost text in the empty composer input. Press Tab while the composer is empty and focused to fill the suggestion into the draft without sending it, or press Escape to dismiss. Also adds compact Fill suggestion, Regenerate suggestion, Dismiss suggestion, Predict next, and auto-predict controls below the composer, a /predict slash command (/predict, /predict on, /predict off, /predict clear, /predict status, /predict model <id|auto>), and a matching next_prompt_predict agent tool. Runs a lightweight auxiliary request at the lowest reasoning effort using the session's active model (or an optional dedicated fast model configured via /predict model or cordis.patch.yml); disabling the plugin stops extra model requests and restores the default composer placeholder.",
+        "zh": "每轮对话完成后自动预测你下一步最可能发送的消息，以幽灵占位文本的形式直接显示在空输入框内；按 Tab 键即可将预测内容填充进输入框（不会自动发送，可继续编辑），按 Esc 键忽略。输入框下方提供轻量的“填充建议”、换一条、忽略、手动“预测下一步”以及自动预测开关，同时支持 /predict 指令（/predict、/predict on、/predict off、/predict clear、/predict status、/predict model <模型|auto>）和同名工具。默认跟随当前会话模型（也可通过 /predict model 或 cordis.patch.yml 指定轻量快速模型）以最低推理档位发起一次轻量辅助请求；关闭插件后不再产生额外请求并恢复默认输入框提示。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aCBkPSJNOS41IDExLjVMMTUuNSAxOEw5LjUgMjQuNSIgc3Ryb2tlPSJ1cmwoI25leHQtcHJvbXB0LWNoZXZyb24pIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgogIDxwYXRoIGQ9Ik0xOC41IDE4SDI2LjUiIHN0cm9rZT0idXJsKCNuZXh0LXByb21wdC1hcnJvdykiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIC8+CiAgPHBhdGggZD0iTTIzIDE0LjNMMjYuOCAxOEwyMyAyMS43IiBzdHJva2U9InVybCgjbmV4dC1wcm9tcHQtYXJyb3cpIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgogIDxwYXRoIGQ9Ik0yMi41IDguNUwyMy40IDEwLjZMMjUuNSAxMS41TDIzLjQgMTIuNEwyMi41IDE0LjVMMjEuNiAxMi40TDE5LjUgMTEuNUwyMS42IDEwLjZMMjIuNSA4LjVaIiBmaWxsPSIjMUVBNjg0IiAvPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJuZXh0LXByb21wdC1jaGV2cm9uIiB4MT0iOSIgeTE9IjExIiB4Mj0iMTYiIHkyPSIyNSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjMUVBNjg0IiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzRTU4RDYiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJuZXh0LXByb21wdC1hcnJvdyIgeDE9IjE4IiB5MT0iMTQiIHgyPSIyNyIgeTI9IjIyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM0RjdDRjAiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNFNThENiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgo8L3N2Zz4K",
+      "author": "norfish",
+      "keywords": [
+        "dsh-plugin",
+        "deepseek-harness",
+        "next-prompt",
+        "autocomplete",
+        "composer"
+      ],
+      "homepage": "https://github.com/norfish/ink-dsh-plugins/tree/main/packages/dsh-next-prompt#readme",
+      "repository": {
+        "url": "https://github.com/norfish/ink-dsh-plugins",
+        "directory": "packages/dsh-next-prompt"
+      },
+      "metadata": {
+        "category": "composer",
+        "labels": [
+          "ui",
+          "ai-assist"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1797841050,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/norfish/ink-dsh-plugins",
+            "commit": "dbecdd2b2a1cd9982a90531a951a63e4cd401f1c",
+            "path": "packages/dsh-next-prompt"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.4"
+          }
+        }
+      ]
+    }
+  ]
+}

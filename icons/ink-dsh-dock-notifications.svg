@@ -1,0 +1,17 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dock-notif-bell" x1="9" y1="8" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5D87F5" />
+      <stop offset="1" stop-color="#3E58D6" />
+    </linearGradient>
+    <mask id="dock-notif-cutout">
+      <rect width="36" height="36" fill="#FFFFFF" />
+      <circle cx="25" cy="11.2" r="5.6" fill="#000000" />
+    </mask>
+  </defs>
+  <g mask="url(#dock-notif-cutout)">
+    <path d="M18 8C13.6 8 10.6 11.1 10.6 15.6V19.9C10.6 21.1 10.1 22.3 9.2 23.1L8.4 23.8C7.9 24.3 8.2 25.2 8.9 25.2H27.1C27.8 25.2 28.1 24.3 27.6 23.8L26.8 23.1C25.9 22.3 25.4 21.1 25.4 19.9V15.6C25.4 11.1 22.4 8 18 8Z" fill="url(#dock-notif-bell)" />
+    <path d="M15.3 27.2C15.9 28.5 16.9 29.3 18 29.3C19.1 29.3 20.1 28.5 20.7 27.2H15.3Z" fill="#3E58D6" />
+  </g>
+  <circle cx="25" cy="11.2" r="4" fill="#E85D5A" />
+</svg>
