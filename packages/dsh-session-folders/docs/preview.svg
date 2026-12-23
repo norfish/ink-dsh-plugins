@@ -1,0 +1,99 @@
+<svg width="640" height="300" viewBox="0 0 640 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sf-prev-accent" x1="56" y1="84" x2="176" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#41E1AC" />
+      <stop offset="0.55" stop-color="#5D87F5" />
+      <stop offset="1" stop-color="#3E58D6" />
+    </linearGradient>
+    <linearGradient id="sf-prev-btn" x1="514" y1="44" x2="592" y2="66" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5D87F5" />
+      <stop offset="1" stop-color="#3E58D6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer frame -->
+  <rect x="32" y="24" width="576" height="252" rx="16" fill="#1E2430" fill-opacity="0.06" stroke="#5D87F5" stroke-opacity="0.28" stroke-width="1.5" />
+
+  <!-- Left sidebar skeleton -->
+  <rect x="44" y="36" width="144" height="228" rx="11" fill="#5D87F5" fill-opacity="0.07" stroke="#5D87F5" stroke-opacity="0.16" />
+  <circle cx="58" cy="48" r="3" fill="#E85D5A" fill-opacity="0.82" />
+  <circle cx="68" cy="48" r="3" fill="#F59E0B" fill-opacity="0.82" />
+  <circle cx="78" cy="48" r="3" fill="#34D399" fill-opacity="0.82" />
+
+  <!-- Secondary nav item above -->
+  <rect x="64" y="64" width="10" height="10" rx="3" fill="#5D87F5" fill-opacity="0.32" />
+  <rect x="82" y="66" width="54" height="6" rx="3" fill="#5D87F5" fill-opacity="0.24" />
+
+  <!-- Highlighted Folders nav item -->
+  <rect x="56" y="84" width="120" height="26" rx="7" fill="url(#sf-prev-accent)" />
+  <path d="M65.5 94C65.5 93.2 66.2 92.5 67 92.5H70L71.2 94H75C75.8 94 76.5 94.7 76.5 95.5V100C76.5 100.8 75.8 101.5 75 101.5H67C66.2 101.5 65.5 100.8 65.5 100V94Z" fill="#FFFFFF" />
+  <rect x="83" y="94" width="54" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.94" />
+  <rect x="148" y="92" width="18" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.26" />
+
+  <!-- Existing workspace tree below with colored folder badges -->
+  <line x1="56" y1="124" x2="176" y2="124" stroke="#5D87F5" stroke-opacity="0.18" />
+  <rect x="58" y="136" width="60" height="6" rx="3" fill="#5D87F5" fill-opacity="0.34" />
+  <!-- Draggable session row highlighted -->
+  <rect x="56" y="150" width="120" height="22" rx="6" fill="#5D87F5" fill-opacity="0.14" stroke="#5D87F5" stroke-opacity="0.34" />
+  <rect x="64" y="158" width="68" height="5.5" rx="2.75" fill="#5D87F5" fill-opacity="0.6" />
+  <circle cx="164" cy="161" r="3.5" fill="#41E1AC" />
+  <!-- Ordinary rows -->
+  <rect x="64" y="182" width="76" height="5.5" rx="2.75" fill="#5D87F5" fill-opacity="0.24" />
+  <circle cx="164" cy="184.75" r="3.2" fill="#F59E0B" />
+  <rect x="64" y="200" width="64" height="5.5" rx="2.75" fill="#5D87F5" fill-opacity="0.2" />
+  <rect x="64" y="218" width="84" height="5.5" rx="2.75" fill="#5D87F5" fill-opacity="0.2" />
+  <circle cx="164" cy="220.75" r="3.2" fill="#5D87F5" />
+
+  <!-- Subtle drag-and-drop dashed curve from sidebar row into Folder 1 -->
+  <path d="M176 161C192 161 190 132 206 132" stroke="#41E1AC" stroke-width="1.8" stroke-dasharray="3 3" stroke-linecap="round" />
+  <path d="M202.5 128.5L206.5 132L202.5 135.5" stroke="#41E1AC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- RIGHT MAIN PANEL: Workspace Secondary Folders -->
+  <!-- Header + Workspace filter tabs + New Folder CTA -->
+  <rect x="206" y="47" width="108" height="11" rx="5.5" fill="#5D87F5" fill-opacity="0.58" />
+  <rect x="512" y="44" width="80" height="20" rx="7" fill="url(#sf-prev-btn)" />
+  <path d="M525 54H533M529 50V58" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+  <rect x="539" y="51" width="40" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.92" />
+
+  <!-- Workspace filter chips -->
+  <rect x="206" y="72" width="54" height="16" rx="6" fill="#5D87F5" fill-opacity="0.24" />
+  <rect x="268" y="72" width="66" height="16" rx="6" fill="#5D87F5" fill-opacity="0.1" />
+  <rect x="342" y="72" width="62" height="16" rx="6" fill="#5D87F5" fill-opacity="0.1" />
+  <rect x="498" y="72" width="94" height="16" rx="6" fill="#5D87F5" fill-opacity="0.09" stroke="#5D87F5" stroke-opacity="0.2" />
+
+  <!-- Folder Card 1 (Expanded, emerald accent, active drop target) -->
+  <rect x="206" y="98" width="386" height="92" rx="11" fill="#5D87F5" fill-opacity="0.06" stroke="#41E1AC" stroke-opacity="0.52" stroke-width="1.3" />
+  <!-- Folder 1 header -->
+  <path d="M219 112L223 116L227 112" stroke="#5D87F5" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M235 110C235 109.1 235.7 108.4 236.6 108.4H240.3L241.7 110H246.4C247.3 110 248 110.7 248 111.6V117.4C248 118.3 247.3 119 246.4 119H236.6C235.7 119 235 118.3 235 117.4V110Z" fill="#34D399" />
+  <rect x="256" y="110.5" width="94" height="7" rx="3.5" fill="#5D87F5" fill-opacity="0.7" />
+  <rect x="358" y="109" width="22" height="10" rx="5" fill="#34D399" fill-opacity="0.22" />
+  <rect x="546" y="108" width="34" height="12" rx="5" fill="#5D87F5" fill-opacity="0.14" />
+
+  <!-- Grouped session row 1 inside Folder 1 -->
+  <rect x="220" y="128" width="358" height="24" rx="7" fill="#5D87F5" fill-opacity="0.08" />
+  <circle cx="234" cy="140" r="3.5" fill="#34D399" />
+  <rect x="246" y="137" width="152" height="6" rx="3" fill="#5D87F5" fill-opacity="0.62" />
+  <rect x="530" y="137" width="36" height="5.5" rx="2.75" fill="#5D87F5" fill-opacity="0.28" />
+
+  <!-- Grouped session row 2 inside Folder 1 -->
+  <rect x="220" y="158" width="358" height="24" rx="7" fill="#5D87F5" fill-opacity="0.04" />
+  <circle cx="234" cy="170" r="3.5" fill="#5D87F5" fill-opacity="0.5" />
+  <rect x="246" y="167" width="128" height="6" rx="3" fill="#5D87F5" fill-opacity="0.48" />
+  <rect x="530" y="167" width="36" height="5.5" rx="2.75" fill="#5D87F5" fill-opacity="0.24" />
+
+  <!-- Folder Card 2 (Collapsed, amber accent) -->
+  <rect x="206" y="198" width="386" height="30" rx="10" fill="#5D87F5" fill-opacity="0.05" stroke="#5D87F5" stroke-opacity="0.2" />
+  <path d="M221 209L225 213L221 217" stroke="#5D87F5" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M235 209C235 208.1 235.7 207.4 236.6 207.4H240.3L241.7 209H246.4C247.3 209 248 209.7 248 210.6V216.4C248 217.3 247.3 218 246.4 218H236.6C235.7 218 235 217.3 235 216.4V209Z" fill="#F59E0B" />
+  <rect x="256" y="209.5" width="114" height="7" rx="3.5" fill="#5D87F5" fill-opacity="0.58" />
+  <rect x="378" y="208" width="24" height="10" rx="5" fill="#F59E0B" fill-opacity="0.24" />
+  <circle cx="574" cy="213" r="3.5" fill="#F59E0B" />
+
+  <!-- Folder Card 3 (Collapsed, blue accent) -->
+  <rect x="206" y="236" width="386" height="28" rx="10" fill="#5D87F5" fill-opacity="0.04" stroke="#5D87F5" stroke-opacity="0.16" />
+  <path d="M221 246L225 250L221 254" stroke="#5D87F5" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M235 246C235 245.1 235.7 244.4 236.6 244.4H240.3L241.7 246H246.4C247.3 246 248 246.7 248 247.6V253.4C248 254.3 247.3 255 246.4 255H236.6C235.7 255 235 254.3 235 253.4V246Z" fill="#5D87F5" />
+  <rect x="256" y="246.5" width="88" height="7" rx="3.5" fill="#5D87F5" fill-opacity="0.46" />
+  <rect x="352" y="245" width="22" height="10" rx="5" fill="#5D87F5" fill-opacity="0.16" />
+</svg>

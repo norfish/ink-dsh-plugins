@@ -1,0 +1,26 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sf-icon-back" x1="7" y1="8" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6FB2EE" />
+      <stop offset="1" stop-color="#3E58D6" />
+    </linearGradient>
+    <linearGradient id="sf-icon-front" x1="11" y1="14" x2="29" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#41E1AC" />
+      <stop offset="0.55" stop-color="#5D87F5" />
+      <stop offset="1" stop-color="#3E58D6" />
+    </linearGradient>
+    <mask id="sf-icon-cut">
+      <rect width="36" height="36" fill="#FFFFFF" />
+      <rect x="10.2" y="14.2" width="19.6" height="14.6" rx="4.2" fill="#000000" />
+    </mask>
+  </defs>
+  <!-- Primary workspace folder behind -->
+  <g mask="url(#sf-icon-cut)">
+    <path d="M7.5 11.4C7.5 9.8 8.8 8.5 10.4 8.5H15.2C16.1 8.5 16.9 8.9 17.5 9.6L18.7 11.1H24.6C26.2 11.1 27.5 12.4 27.5 14V22.6C27.5 24.2 26.2 25.5 24.6 25.5H10.4C8.8 25.5 7.5 24.2 7.5 22.6V11.4Z" fill="url(#sf-icon-back)" />
+  </g>
+  <!-- Secondary nested folder in front -->
+  <path d="M11.8 16.2C11.8 15 12.8 14 14 14H17.6C18.3 14 19 14.3 19.4 14.9L20.3 16H26.3C27.5 16 28.5 17 28.5 18.2V25.2C28.5 26.4 27.5 27.4 26.3 27.4H14C12.8 27.4 11.8 26.4 11.8 25.2V16.2Z" fill="url(#sf-icon-front)" />
+  <!-- Minimal grouped session lines inside secondary folder -->
+  <rect x="15" y="19.4" width="10.2" height="1.9" rx="0.95" fill="#FFFFFF" fill-opacity="0.92" />
+  <rect x="15" y="22.8" width="7.2" height="1.9" rx="0.95" fill="#FFFFFF" fill-opacity="0.72" />
+</svg>

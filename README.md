@@ -16,7 +16,15 @@ Cross-workspace **Recent sessions** sidebar view with time buckets, status/works
 
 ![Recent sessions preview](packages/dsh-recent-sessions/docs/preview.svg)
 
-### 3. Next prompt predictor (`@inkai/dsh-next-prompt`)
+### 3. Workspace folders (`@inkai/dsh-session-folders`)
+
+Collapsible secondary folders inside each workspace to group long-running tasks without crowding pinned sessions, with sidebar context menus, drag-and-drop, and batch pinned-session migration. → [Docs](packages/dsh-session-folders/README.md)
+
+> Currently indexed from Git (`packages/dsh-session-folders`) until its first npm publish.
+
+![Workspace folders preview](packages/dsh-session-folders/docs/preview.svg)
+
+### 4. Next prompt predictor (`@inkai/dsh-next-prompt`)
 
 Inline ghost-text next-prompt prediction in the composer after each turn (`Tab` to fill, `Esc` to dismiss, `/predict` command & tool). → [Docs](packages/dsh-next-prompt/README.md)
 
@@ -38,6 +46,7 @@ Inline ghost-text next-prompt prediction in the composer after each turn (`Tab` 
 ```bash
 dsh plugin --profile web add @inkai/dsh-dock-notifications
 dsh plugin --profile web add @inkai/dsh-recent-sessions
+dsh plugin --profile web add @inkai/dsh-session-folders
 dsh plugin --profile web add @inkai/dsh-next-prompt
 ```
 
@@ -46,6 +55,7 @@ dsh plugin --profile web add @inkai/dsh-next-prompt
 ```bash
 dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-dock-notifications"
 dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-recent-sessions"
+dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-session-folders"
 dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-next-prompt"
 ```
 

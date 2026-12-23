@@ -45,6 +45,11 @@
       "category": "navigation",
       "labels": ["ui", "zero-llm"]
     },
+    "@inkai/dsh-session-folders": {
+      "category": "navigation",
+      "labels": ["ui", "zero-llm"],
+      "source": "git"
+    },
     "@inkai/dsh-next-prompt": {
       "category": "composer",
       "labels": ["ui", "ai-assist"]

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Workspace folders",
+    "description": "Adds secondary folders inside each workspace so you can group long-running or topic-based sessions without crowding your pinned list. Adds a Folders entry to the left sidebar navigation with collapsible color-coded folders, drag-and-drop session assignment from the sidebar, batch session picker (with an optional unpin-on-move helper for pinned sessions), and right-click menu actions on both workspace headers (New folder…) and session rows (Move to folder submenu), plus subtle folder indicators on grouped rows and hover cards. Folders are persisted locally in the DSH profile storage with zero extra LLM calls; deleting a folder or disabling the plugin never deletes or modifies your sessions.",
+    "detail": "docs/DETAIL.md"
+  }
+}

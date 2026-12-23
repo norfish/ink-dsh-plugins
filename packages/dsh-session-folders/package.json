@@ -1,0 +1,65 @@
+{
+  "name": "@inkai/dsh-session-folders",
+  "version": "1.0.0",
+  "description": "Adds secondary folders (session groups) inside each DeepSeek Harness workspace to organize long-running tasks without cluttering pinned sessions.",
+  "type": "module",
+  "license": "MIT",
+  "author": "norfish",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "folders",
+    "session-groups",
+    "workspace",
+    "sidebar"
+  ],
+  "homepage": "https://github.com/norfish/ink-dsh-plugins/tree/main/packages/dsh-session-folders#readme",
+  "bugs": {
+    "url": "https://github.com/norfish/ink-dsh-plugins/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/norfish/ink-dsh-plugins.git",
+    "directory": "packages/dsh-session-folders"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-session-status"
+      ]
+    }
+  }
+}
