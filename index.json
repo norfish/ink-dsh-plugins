@@ -27,6 +27,12 @@
           "en": "Composer",
           "zh": "输入增强"
         }
+      },
+      "conversation": {
+        "title": {
+          "en": "Conversation",
+          "zh": "对话增强"
+        }
       }
     },
     "labels": {
@@ -231,6 +237,54 @@
           "publishTimestamp": 1797847658,
           "source": {
             "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@inkai/dsh-sidecar-chat",
+      "title": {
+        "en": "Sidecar chat",
+        "zh": "侧边对话（Sidecar）"
+      },
+      "description": {
+        "en": "Select any text inside a DeepSeek Harness conversation and open a separate side chat in the right sidebar without branching the main thread. Choose 'Ask aside' in the floating selection pill to fork a side conversation from the latest completed turn, auto-quote the selected text into its composer, and open it beside the original chat. Continue asking small follow-up questions in the sidebar while the main conversation keeps running. Side conversations never appear in the workspace session list, and closing a tab leaves the main conversation untouched. Uses no extra model calls beyond messages you send in the side chat.",
+        "zh": "在 DeepSeek Harness 对话里选中任意文字，就能在右侧边栏新开一个独立的小对话，不用拆分或打断当前主对话。选中文字后点击悬浮工具条里的「侧边提问」：插件会基于当前对话最近一个已完成轮次派生侧边对话（origin: side），自动把选中的文字引用进输入框，并在右侧边栏打开。可以一边让主对话继续跑，一边在侧边栏里追问细节。侧边对话不会出现在工作区的会话列表里；关闭标签页不会影响主对话。除你在侧边对话中实际发送的消息外，插件不产生任何额外模型请求。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2MtaWNvbi1tYWluIiB4MT0iNSIgeTE9IjciIHgyPSIyNCIgeTI9IjI2IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM2RkIyRUUiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNFNThENiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNjLWljb24tc2lkZSIgeDE9IjIyIiB5MT0iMTQiIHgyPSIzMiIgeTI9IjI5IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM0MUUxQUMiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNFNThENiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDwhLS0gTWFpbiBjb252ZXJzYXRpb24gYnViYmxlIC0tPgogIDxwYXRoIGQ9Ik01IDEwLjVDNSA4LjYgNi42IDcgOC41IDdIMjMuNUMyNS40IDcgMjcgOC42IDI3IDEwLjVWMjFDMjcgMjIuOSAyNS40IDI0LjUgMjMuNSAyNC41SDEyLjVMNy44IDI4LjRDNy4xIDI5IDYgMjguNSA2IDI3LjZWMjMuNEM1LjQgMjIuOCA1IDIxLjkgNSAyMVYxMC41WiIgZmlsbD0idXJsKCNzYy1pY29uLW1haW4pIiAvPgogIDwhLS0gTWFpbiBjb252ZXJzYXRpb24gdGV4dCBsaW5lcyAtLT4KICA8cmVjdCB4PSI5IiB5PSIxMS40IiB3aWR0aD0iMTIuNSIgaGVpZ2h0PSIyIiByeD0iMSIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjkiIC8+CiAgPHJlY3QgeD0iOSIgeT0iMTUuNiIgd2lkdGg9IjguNSIgaGVpZ2h0PSIyIiByeD0iMSIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjY2IiAvPgogIDwhLS0gU2lkZWNhciBjaGF0IGJ1YmJsZSBuZXN0ZWQgYXQgcmlnaHQgLS0+CiAgPHBhdGggZD0iTTIxIDE4LjJDMjEgMTYuNyAyMi4yIDE1LjUgMjMuNyAxNS41SDI4LjhDMzAuMyAxNS41IDMxLjUgMTYuNyAzMS41IDE4LjJWMjQuMkMzMS41IDI1LjcgMzAuMyAyNi45IDI4LjggMjYuOUgyOC4yVjMwLjFDMjguMiAzMC45IDI3LjIgMzEuMyAyNi42IDMwLjhMMjMuNCAyNi45SDIzLjdDMjIuMiAyNi45IDIxIDI1LjcgMjEgMjQuMlYxOC4yWiIgZmlsbD0idXJsKCNzYy1pY29uLXNpZGUpIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS40IiAvPgogIDxyZWN0IHg9IjI0IiB5PSIxOS4xIiB3aWR0aD0iNSIgaGVpZ2h0PSIxLjgiIHJ4PSIwLjkiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC45MiIgLz4KICA8cmVjdCB4PSIyNCIgeT0iMjIuMyIgd2lkdGg9IjMuMyIgaGVpZ2h0PSIxLjgiIHJ4PSIwLjkiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC43NSIgLz4KPC9zdmc+Cg==",
+      "author": "norfish",
+      "keywords": [
+        "dsh-plugin",
+        "deepseek-harness",
+        "sidechat",
+        "sidecar",
+        "selection",
+        "sidebar"
+      ],
+      "homepage": "https://github.com/norfish/ink-dsh-plugins/tree/main/packages/dsh-sidecar-chat#readme",
+      "repository": {
+        "url": "https://github.com/norfish/ink-dsh-plugins",
+        "directory": "packages/dsh-sidecar-chat"
+      },
+      "metadata": {
+        "category": "conversation",
+        "labels": [
+          "ui",
+          "ai-assist"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798081360,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/norfish/ink-dsh-plugins",
+            "commit": "31da630c7260cad472d1ccedec4715bccf3f2702",
+            "path": "packages/dsh-sidecar-chat"
           },
           "engines": {
             "dsh": "^0.3.0-rc.4"
