@@ -14,8 +14,9 @@ window.__ModuleLoader__.load({
       'action.busy': '正在打开…',
       'action.aria': '在右侧边栏打开侧边对话，并引用选中的文字',
       'toast.noCompletedTurn': '当前对话还没有已完成的回复，请等这一轮完成后再试。',
-      'toast.migrationRequired': '当前对话需要先完成迁移，无法创建侧边对话。',
       'toast.openFailed': '无法打开侧边对话：{message}',
+      'toast.notMounted': '原对话当前不在主视图，请回到原对话后重试。',
+      'toast.openedInSource': '已创建侧边对话，请在原对话的右侧边栏查看。',
       'toast.draftBlocked': '侧边对话已打开，但选中的文字未能自动引用到输入框。',
       'side.titlePrefix': '侧边',
       'side.untitled': '未命名对话',
@@ -26,8 +27,9 @@ window.__ModuleLoader__.load({
       'action.busy': 'Opening…',
       'action.aria': 'Open a side conversation in the right sidebar with the selected text',
       'toast.noCompletedTurn': 'This conversation has no completed reply yet. Wait for the current turn to finish and try again.',
-      'toast.migrationRequired': 'This conversation must finish migration before it can fork.',
       'toast.openFailed': 'Could not open the side conversation: {message}',
+      'toast.notMounted': 'The source conversation is no longer in the main view. Return to it and try again.',
+      'toast.openedInSource': 'Side conversation created — view it in the source conversation\'s right sidebar.',
       'toast.draftBlocked': 'Opened the side conversation, but could not prefill the selected text into its composer.',
       'side.titlePrefix': 'Aside',
       'side.untitled': 'Untitled conversation',
@@ -51,7 +53,6 @@ window.__ModuleLoader__.load({
       '}',
       '.sc-action:focus-visible {',
       '  background: var(--dsw-alias-button-floating-hover);',
-      '  outline: none;',
       '}',
       '@media (hover: hover) {',
       '  .sc-action:hover:not(:disabled) {',
@@ -100,7 +101,7 @@ window.__ModuleLoader__.load({
         return null;
       }
 
-      const handleClick = () => {
+      const handleClick = async () => {
         if (busy) return;
         const text = readText();
         if (text === null) {
@@ -108,11 +109,15 @@ window.__ModuleLoader__.load({
           return;
         }
         setBusy(true);
-        clearSelection();
-        dismiss();
-        void Promise.resolve(openSidecar(sessionId, text)).finally(() => {
+        try {
+          const opened = await openSidecar(sessionId, text);
+          if (opened) {
+            if (readText() === text) clearSelection();
+            dismiss();
+          }
+        } finally {
           setBusy(false);
-        });
+        }
       };
 
       return h(
@@ -121,10 +126,11 @@ window.__ModuleLoader__.load({
           type: 'button',
           className: 'sc-action',
           'aria-label': t('action.aria'),
+          'aria-busy': busy ? 'true' : undefined,
           title: t('action.aria'),
           disabled: busy,
           onPointerDown: (event) => { event.preventDefault(); },
-          onClick: handleClick,
+          onClick: () => { void handleClick(); },
         },
         busy ? t('action.busy') : t('action.label'),
       );
@@ -138,6 +144,7 @@ window.__ModuleLoader__.load({
         'sidebarRight',
         'conversation',
         'contextMenus',
+        'uiWorkspace',
       ],
       apply(ctx) {
         ctx.effect(() => {
@@ -169,10 +176,15 @@ window.__ModuleLoader__.load({
           heldReferences.clear();
         }, 'sidecar-chat: retained reference cleanup');
 
+        const releaseReference = (ref) => {
+          const timer = heldReferences.get(ref);
+          if (timer !== undefined) window.clearTimeout(timer);
+          heldReferences.delete(ref);
+          try { ref.release(); } catch {}
+        };
+
         const holdReference = (ref) => {
           const timer = window.setTimeout(() => {
-            const current = heldReferences.get(ref);
-            if (current === undefined) return;
             heldReferences.delete(ref);
             try { ref.release(); } catch {}
           }, REF_HOLD_MS);
@@ -191,12 +203,10 @@ window.__ModuleLoader__.load({
             const message = errorText(err);
             if (code === 'session/fork-unavailable' || message.includes('no completed turn')) {
               ctx.contextMenus.notify(t('toast.noCompletedTurn'), false);
-            } else if (code === 'session/migration-required') {
-              ctx.contextMenus.notify(t('toast.migrationRequired'), false);
             } else {
               ctx.contextMenus.notify(t('toast.openFailed', { message }), false);
             }
-            return;
+            return false;
           }
 
           const list = ctx.sessions.list.getSnapshot();
@@ -205,18 +215,22 @@ window.__ModuleLoader__.load({
           const sourceTitle = String(rawSourceTitle || t('side.untitled')).replace(/\s+/g, ' ').trim().slice(0, 80);
           const sideTitle = `${t('side.titlePrefix')} · ${sourceTitle}`;
           const draft = formatQuotedDraft(selectedText);
+          const address = `${CHAT_ADDRESS_PREFIX}${encodeURIComponent(childId)}`;
+          const openOptions = { kind: 'subagentchat', destination: 'sidebar' };
 
           let reference = null;
           try {
             reference = ctx.sessions.retain(childId, {
-              source: 'sidebarChat',
+              source: 'sidecarChat',
               facets: { conversation: true },
             });
-            holdReference(reference);
             await reference.ready;
 
             try {
-              await reference.binding.session.rename(sideTitle);
+              const renamed = await reference.binding.session.rename(sideTitle);
+              if (renamed && renamed.ok === false) {
+                // Renaming is cosmetic; still open the side chat.
+              }
             } catch {
               // Renaming is cosmetic; still open the side chat.
             }
@@ -231,18 +245,47 @@ window.__ModuleLoader__.load({
               // Fall through to the visible warning below.
             }
 
-            const address = `${CHAT_ADDRESS_PREFIX}${encodeURIComponent(childId)}`;
-            ctx.sidebarRight.openResource(address, {
-              kind: 'subagentchat',
-              destination: 'sidebar',
-            });
+            let opened = false;
+            if (ctx.sidebarRight.mounted.getSnapshot() === sourceSessionId) {
+              ctx.sidebarRight.openResource(address, openOptions);
+              opened = true;
+            } else if (typeof ctx.sidebarRight.openResourceIn === 'function') {
+              ctx.sidebarRight.openResourceIn(sourceSessionId, address, openOptions);
+              if (typeof ctx.sidebarRight.tabsIn === 'function') {
+                const sourceTabs = ctx.sidebarRight.tabsIn(sourceSessionId) || [];
+                opened = sourceTabs.some((tab) => tab && tab.contentId === address);
+              }
+              if (opened) ctx.contextMenus.notify(t('toast.openedInSource'), true);
+            }
+
+            if (!opened) {
+              try { ctx.uiWorkspace.openSession(sourceSessionId); } catch {}
+              for (let attempt = 0; attempt < 12; attempt += 1) {
+                if (ctx.sidebarRight.mounted.getSnapshot() === sourceSessionId) break;
+                await new Promise((resolve) => window.setTimeout(resolve, 25));
+              }
+              if (ctx.sidebarRight.mounted.getSnapshot() === sourceSessionId) {
+                ctx.sidebarRight.openResource(address, openOptions);
+                opened = true;
+              }
+            }
+
+            if (!opened) {
+              releaseReference(reference);
+              ctx.contextMenus.notify(t('toast.openFailed', { message: t('toast.notMounted') }), false);
+              return false;
+            }
+
+            holdReference(reference);
 
             if (draftResult !== 'applied') {
               ctx.contextMenus.notify(t('toast.draftBlocked'), false);
             }
+            return true;
           } catch (err) {
-            try { reference?.release(); } catch {}
+            if (reference) releaseReference(reference);
             ctx.contextMenus.notify(t('toast.openFailed', { message: errorText(err) }), false);
+            return false;
           }
         };
 

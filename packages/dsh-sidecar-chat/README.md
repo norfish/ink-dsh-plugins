@@ -20,6 +20,8 @@ Select text inside a DeepSeek Harness conversation and open a small **side conve
 4. Continue the main conversation normally. Close the right-sidebar tab when done.
 
 > The side chat forks the latest **completed** turn of the current conversation. If the current turn has not produced any completed reply yet, wait for it to finish and try again.
+>
+> The **Ask aside** action lives in DSH's built-in **Quote text** (`@deepseek-ai/dsh-message-quotes`) selection pill — keep that built-in plugin enabled to see it. Side conversations are hidden from the workspace session list; closing the sidebar tab removes the visible entry to that side chat. No extra model calls are made until you send a message in the side chat.
 
 ## Install
 
