@@ -59,8 +59,7 @@
     },
     "@inkai/dsh-sidecar-chat": {
       "category": "conversation",
-      "labels": ["ui", "ai-assist"],
-      "source": "git"
+      "labels": ["ui", "ai-assist"]
     }
   }
 }

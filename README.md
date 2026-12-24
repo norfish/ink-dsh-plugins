@@ -34,8 +34,6 @@ Inline ghost-text next-prompt prediction in the composer after each turn (`Tab` 
 
 Select any text in a conversation to open a side chat in the right sidebar — a side-origin fork with the selected text auto-quoted in its composer, without interrupting the main thread. → [Docs](packages/dsh-sidecar-chat/README.md)
 
-> Currently indexed from Git (`packages/dsh-sidecar-chat`) until its first npm publish.
-
 ![Sidecar chat preview](packages/dsh-sidecar-chat/docs/preview.svg)
 
 ## Install via DSH Discover (Recommended)
