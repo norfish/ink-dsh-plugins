@@ -283,7 +283,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/norfish/ink-dsh-plugins",
-            "commit": "31da630c7260cad472d1ccedec4715bccf3f2702",
+            "commit": "ac2391bb91b69e53342e675ec25d0e97afb5cad4",
             "path": "packages/dsh-sidecar-chat"
           },
           "engines": {
