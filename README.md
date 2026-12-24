@@ -30,6 +30,14 @@ Inline ghost-text next-prompt prediction in the composer after each turn (`Tab` 
 
 ![Next prompt predictor preview](packages/dsh-next-prompt/docs/preview.svg)
 
+### 5. Sidecar chat (`@inkai/dsh-sidecar-chat`)
+
+Select any text in a conversation to open a side chat in the right sidebar — a side-origin fork with the selected text auto-quoted in its composer, without interrupting the main thread. → [Docs](packages/dsh-sidecar-chat/README.md)
+
+> Currently indexed from Git (`packages/dsh-sidecar-chat`) until its first npm publish.
+
+![Sidecar chat preview](packages/dsh-sidecar-chat/docs/preview.svg)
+
 ## Install via DSH Discover (Recommended)
 
 1. In DeepSeek Harness, open **Plugins** → **Experimental plugins** and enable **Custom plugin indexes** (`自定义插件索引`).
@@ -48,6 +56,7 @@ dsh plugin --profile web add @inkai/dsh-dock-notifications
 dsh plugin --profile web add @inkai/dsh-recent-sessions
 dsh plugin --profile web add @inkai/dsh-session-folders
 dsh plugin --profile web add @inkai/dsh-next-prompt
+dsh plugin --profile web add @inkai/dsh-sidecar-chat
 ```
 
 ### From Git
@@ -57,6 +66,7 @@ dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git
 dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-recent-sessions"
 dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-session-folders"
 dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-next-prompt"
+dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-sidecar-chat"
 ```
 
 > Replace `--profile web` with `--profile desktop` when installing into the Desktop app profile.

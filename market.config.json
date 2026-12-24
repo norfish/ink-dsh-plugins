@@ -20,6 +20,9 @@
     },
     "composer": {
       "title": { "en": "Composer", "zh": "输入增强" }
+    },
+    "conversation": {
+      "title": { "en": "Conversation", "zh": "对话增强" }
     }
   },
   "labels": {
@@ -53,6 +56,11 @@
     "@inkai/dsh-next-prompt": {
       "category": "composer",
       "labels": ["ui", "ai-assist"]
+    },
+    "@inkai/dsh-sidecar-chat": {
+      "category": "conversation",
+      "labels": ["ui", "ai-assist"],
+      "source": "git"
     }
   }
 }

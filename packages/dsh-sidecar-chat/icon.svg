@@ -1,0 +1,21 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sc-icon-main" x1="5" y1="7" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6FB2EE" />
+      <stop offset="1" stop-color="#3E58D6" />
+    </linearGradient>
+    <linearGradient id="sc-icon-side" x1="22" y1="14" x2="32" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#41E1AC" />
+      <stop offset="1" stop-color="#3E58D6" />
+    </linearGradient>
+  </defs>
+  <!-- Main conversation bubble -->
+  <path d="M5 10.5C5 8.6 6.6 7 8.5 7H23.5C25.4 7 27 8.6 27 10.5V21C27 22.9 25.4 24.5 23.5 24.5H12.5L7.8 28.4C7.1 29 6 28.5 6 27.6V23.4C5.4 22.8 5 21.9 5 21V10.5Z" fill="url(#sc-icon-main)" />
+  <!-- Main conversation text lines -->
+  <rect x="9" y="11.4" width="12.5" height="2" rx="1" fill="#FFFFFF" fill-opacity="0.9" />
+  <rect x="9" y="15.6" width="8.5" height="2" rx="1" fill="#FFFFFF" fill-opacity="0.66" />
+  <!-- Sidecar chat bubble nested at right -->
+  <path d="M21 18.2C21 16.7 22.2 15.5 23.7 15.5H28.8C30.3 15.5 31.5 16.7 31.5 18.2V24.2C31.5 25.7 30.3 26.9 28.8 26.9H28.2V30.1C28.2 30.9 27.2 31.3 26.6 30.8L23.4 26.9H23.7C22.2 26.9 21 25.7 21 24.2V18.2Z" fill="url(#sc-icon-side)" stroke="#ffffff" stroke-width="1.4" />
+  <rect x="24" y="19.1" width="5" height="1.8" rx="0.9" fill="#FFFFFF" fill-opacity="0.92" />
+  <rect x="24" y="22.3" width="3.3" height="1.8" rx="0.9" fill="#FFFFFF" fill-opacity="0.75" />
+</svg>
