@@ -1,4 +1,4 @@
-# Sidecar chat (`@inkai/dsh-sidecar-chat`)
+# Sidecar ask (`@inkai/dsh-sidecar-ask`)
 
 Select text inside a DeepSeek Harness conversation and open a small **side conversation in the right sidebar** — like Codex side chat — without branching or interrupting the main thread.
 
@@ -28,13 +28,13 @@ Select text inside a DeepSeek Harness conversation and open a small **side conve
 ### From npm
 
 ```bash
-dsh plugin --profile web add @inkai/dsh-sidecar-chat
+dsh plugin --profile web add @inkai/dsh-sidecar-ask
 ```
 
 ### From Git
 
 ```bash
-dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-sidecar-chat"
+dsh plugin --profile web add "git+https://github.com/norfish/ink-dsh-plugins.git&path:/packages/dsh-sidecar-ask"
 ```
 
 > Replace `--profile web` with `--profile desktop` when installing into the Desktop app profile.

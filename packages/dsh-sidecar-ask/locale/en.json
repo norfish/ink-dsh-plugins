@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Sidecar chat",
+    "title": "Sidecar ask",
     "description": "Select any text inside a DeepSeek Harness conversation and open a separate side chat in the right sidebar without branching the main thread. Choose 'Ask aside' in the floating selection pill to fork a side conversation from the latest completed turn, auto-quote the selected text into its composer, and open it beside the original chat. Continue asking small follow-up questions in the sidebar while the main conversation keeps running. Side conversations never appear in the workspace session list, and closing a tab leaves the main conversation untouched. Uses no extra model calls beyond messages you send in the side chat.",
     "detail": "docs/DETAIL.md"
   }

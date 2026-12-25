@@ -1,5 +1,5 @@
 {
-  "name": "@inkai/dsh-sidecar-chat",
+  "name": "@inkai/dsh-sidecar-ask",
   "version": "1.0.0",
   "description": "Select text in a DeepSeek Harness conversation and open a side conversation in the right sidebar without branching the main thread.",
   "type": "module",
@@ -13,14 +13,14 @@
     "selection",
     "sidebar"
   ],
-  "homepage": "https://github.com/norfish/ink-dsh-plugins/tree/main/packages/dsh-sidecar-chat#readme",
+  "homepage": "https://github.com/norfish/ink-dsh-plugins/tree/main/packages/dsh-sidecar-ask#readme",
   "bugs": {
     "url": "https://github.com/norfish/ink-dsh-plugins/issues"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/norfish/ink-dsh-plugins.git",
-    "directory": "packages/dsh-sidecar-chat"
+    "directory": "packages/dsh-sidecar-ask"
   },
   "publishConfig": {
     "access": "public",

@@ -1,4 +1,0 @@
-- insert:
-    - id: sidecar-chat
-      name: '@inkai/dsh-sidecar-chat'
-      config: {}

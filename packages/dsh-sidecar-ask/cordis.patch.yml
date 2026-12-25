@@ -1,0 +1,4 @@
+- insert:
+    - id: sidecar-ask
+      name: '@inkai/dsh-sidecar-ask'
+      config: {}

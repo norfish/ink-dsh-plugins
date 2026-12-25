@@ -1,11 +1,11 @@
 window.__ModuleLoader__.load({
-  id: '@inkai/dsh-sidecar-chat',
+  id: '@inkai/dsh-sidecar-ask',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
     const { useState } = React;
 
-    const NS = 'ink.sidecarChat';
+    const NS = 'ink.sidecarAsk';
     const CHAT_ADDRESS_PREFIX = 'dsh-resource://subagentchat/session/';
     const REF_HOLD_MS = 5000;
 
@@ -154,16 +154,16 @@ window.__ModuleLoader__.load({
             dEn();
             dZh();
           };
-        }, 'sidecar-chat: dictionaries');
+        }, 'sidecar-ask: dictionaries');
 
         ctx.effect(() => {
           if (typeof document === 'undefined' || !document.head) return () => {};
           const styleEl = document.createElement('style');
-          styleEl.setAttribute('data-plugin-style', 'dsh-sidecar-chat');
+          styleEl.setAttribute('data-plugin-style', 'dsh-sidecar-ask');
           styleEl.textContent = STYLES;
           document.head.appendChild(styleEl);
           return () => { styleEl.remove(); };
-        }, 'sidecar-chat: styles');
+        }, 'sidecar-ask: styles');
 
         const t = ctx.locale.bind(NS);
         const heldReferences = new Map();
@@ -174,7 +174,7 @@ window.__ModuleLoader__.load({
             try { ref.release(); } catch {}
           }
           heldReferences.clear();
-        }, 'sidecar-chat: retained reference cleanup');
+        }, 'sidecar-ask: retained reference cleanup');
 
         const releaseReference = (ref) => {
           const timer = heldReferences.get(ref);
@@ -221,7 +221,7 @@ window.__ModuleLoader__.load({
           let reference = null;
           try {
             reference = ctx.sessions.retain(childId, {
-              source: 'sidecarChat',
+              source: 'sidecarAsk',
               facets: { conversation: true },
             });
             await reference.ready;
@@ -291,7 +291,7 @@ window.__ModuleLoader__.load({
 
         ctx.slots.inject('conversation.chat.selection-actions', () => ctx.slots.register({
           name: 'conversation.chat.selection-actions',
-          id: 'sidecar-chat',
+          id: 'sidecar-ask',
           order: 10,
           locale: NS,
           inject: () => ({ openSidecar }),

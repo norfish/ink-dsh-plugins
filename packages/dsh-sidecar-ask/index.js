@@ -1,9 +1,9 @@
 /**
- * Host entry for @inkai/dsh-sidecar-chat.
+ * Host entry for @inkai/dsh-sidecar-ask.
  * The capability lives entirely in the Client half, using DSH's official
  * sessions.fork({ origin: 'side' }) + right-sidebar chat tab surfaces.
  */
 
-export const name = 'sidecar-chat';
+export const name = 'sidecar-ask';
 
 export function apply() {}

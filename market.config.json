@@ -57,7 +57,7 @@
       "category": "composer",
       "labels": ["ui", "ai-assist"]
     },
-    "@inkai/dsh-sidecar-chat": {
+    "@inkai/dsh-sidecar-ask": {
       "category": "conversation",
       "labels": ["ui", "ai-assist"]
     }
