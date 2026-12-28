@@ -1,6 +1,6 @@
 {
   "name": "@inkai/dsh-sidecar-ask",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Select text in a DeepSeek Harness conversation and open a side conversation in the right sidebar without branching the main thread.",
   "type": "module",
   "license": "MIT",

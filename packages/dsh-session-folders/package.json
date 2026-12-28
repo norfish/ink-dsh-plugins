@@ -1,6 +1,6 @@
 {
   "name": "@inkai/dsh-session-folders",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Adds secondary folders (session groups) inside each DeepSeek Harness workspace to organize long-running tasks without cluttering pinned sessions.",
   "type": "module",
   "license": "MIT",
