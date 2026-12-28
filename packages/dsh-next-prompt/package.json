@@ -1,6 +1,6 @@
 {
   "name": "@inkai/dsh-next-prompt",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Predicts your likely next prompt after each completed turn as inline ghost text in the composer; press Tab to accept.",
   "type": "module",
   "license": "MIT",
@@ -26,7 +26,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.4"
+    "dsh": "^0.4.0-rc.1"
   },
   "exports": {
     ".": "./index.js",

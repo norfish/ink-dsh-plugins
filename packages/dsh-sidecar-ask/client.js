@@ -194,10 +194,21 @@ window.__ModuleLoader__.load({
         const openSidecar = async (sourceSessionId, selectedText) => {
           let childId;
           try {
-            childId = await ctx.sessions.fork({
-              sessionId: sourceSessionId,
-              origin: 'side',
+            // DSH 0.4 removed `origin: 'side'` from the public session/fork Remote.
+            // The Host half forks through the Session Controller's Host forkSession.
+            const res = await fetch('/api/ink-sidecar-ask/fork', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ sessionId: sourceSessionId }),
             });
+            const data = await res.json().catch(() => null);
+            if (!res.ok || !data || data.ok !== true || typeof data.sessionId !== 'string') {
+              const err = new Error(data && data.message ? data.message : `HTTP ${res.status}`);
+              err.code = data && data.code ? data.code : '';
+              throw err;
+            }
+            childId = data.sessionId;
           } catch (err) {
             const code = errorCode(err);
             const message = errorText(err);

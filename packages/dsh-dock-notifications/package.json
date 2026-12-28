@@ -1,6 +1,6 @@
 {
   "name": "@inkai/dsh-dock-notifications",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "macOS Dock unread badge, desktop notifications, sound alerts, title unread counter, and quick notification center for DeepSeek Harness.",
   "type": "module",
   "license": "MIT",
@@ -26,7 +26,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.4"
+    "dsh": "^0.4.0-rc.1"
   },
   "exports": {
     ".": "./index.js",

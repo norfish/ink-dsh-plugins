@@ -2673,7 +2673,7 @@ window.__ModuleLoader__.load({
         'workspaces',
         'uiWorkspace',
         'uiSession',
-        'uiSession.sessionStatus',
+        'uiSession:sessionStatus',
       ],
       apply(ctx) {
         ctx.effect(() => {
