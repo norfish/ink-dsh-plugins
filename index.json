@@ -97,6 +97,16 @@
       },
       "versions": [
         {
+          "version": "1.0.2",
+          "publishTimestamp": 1798426831,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        },
+        {
           "version": "1.0.0",
           "publishTimestamp": 1797847658,
           "source": {
@@ -140,6 +150,16 @@
         ]
       },
       "versions": [
+        {
+          "version": "1.0.2",
+          "publishTimestamp": 1798426831,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        },
         {
           "version": "1.0.0",
           "publishTimestamp": 1797847658,
@@ -185,6 +205,19 @@
         ]
       },
       "versions": [
+        {
+          "version": "1.0.2",
+          "publishTimestamp": 1798426831,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/norfish/ink-dsh-plugins",
+            "commit": "64761bc6d4b745c9b2ca96de518a930f3883956f",
+            "path": "packages/dsh-session-folders"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        },
         {
           "version": "1.0.0",
           "publishTimestamp": 1798018101,
@@ -233,6 +266,16 @@
       },
       "versions": [
         {
+          "version": "1.0.2",
+          "publishTimestamp": 1798426831,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        },
+        {
           "version": "1.0.0",
           "publishTimestamp": 1797847658,
           "source": {
@@ -277,6 +320,16 @@
         ]
       },
       "versions": [
+        {
+          "version": "1.0.2",
+          "publishTimestamp": 1798426831,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        },
         {
           "version": "1.0.0",
           "publishTimestamp": 1798172074,
